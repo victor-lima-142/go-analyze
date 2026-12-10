@@ -1,0 +1,222 @@
+port-forwards started: 8082 9090 55432
+mba-finops
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+{"checks":{"db":"ok","prometheus":"ok"},"status":"ok"}
+Prometheus Server is Ready.
+PostgreSQL responded on 55432
+{
+  "timestamp": "2026-12-09T19:24:52.197220+00:00",
+  "checks": [
+    {
+      "name": "kubectl_context",
+      "ok": true,
+      "detail": "mba-finops"
+    },
+    {
+      "name": "namespace",
+      "ok": true,
+      "detail": "namespace/finops-test"
+    },
+    {
+      "name": "healthz",
+      "ok": true,
+      "detail": {
+        "checks": {
+          "db": "ok",
+          "prometheus": "ok"
+        },
+        "status": "ok"
+      }
+    },
+    {
+      "name": "metrics",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "prometheus_ready",
+      "ok": true,
+      "detail": "Prometheus Server is Ready."
+    },
+    {
+      "name": "metric:kube_pod_container_resource_requests",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "metric:container_cpu_usage_seconds_total",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "metric:container_memory_working_set_bytes",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "reset_authenticated",
+      "ok": true,
+      "detail": true
+    }
+  ],
+  "ok": true
+}
+{"ok": true, "passed": 29, "total": 29, "semantic": {"ratios_in_range": true, "cost_sum": true}}
+[16:24:53] START cpu_boundary_45 run=5
+[16:37:25] END cpu_boundary_45 run=5 status=valid class=TN
+[16:37:25] START cpu_negative run=2
+[16:50:07] END cpu_negative run=2 status=valid class=TN
+[16:50:07] START cpu_periodic_spikes run=3
+[17:03:16] END cpu_periodic_spikes run=3 status=valid class=FP
+[17:03:16] START cpu_threshold_oscillation run=9
+[17:16:30] END cpu_threshold_oscillation run=9 status=valid class=TP
+[17:16:30] START cpu_boundary_45 run=1
+[17:29:07] END cpu_boundary_45 run=1 status=valid class=TN
+[17:29:07] START memory_negative run=5
+[17:41:49] END memory_negative run=5 status=valid class=TN
+[17:41:49] START cpu_high_low_alternating run=10
+[17:59:58] END cpu_high_low_alternating run=10 status=valid class=TP
+[17:59:58] START cpu_negative run=3
+[18:12:35] END cpu_negative run=3 status=valid class=TN
+[18:12:35] START cpu_boundary_49 run=3
+[18:25:17] END cpu_boundary_49 run=3 status=valid class=FP
+[18:25:17] START memory_positive run=5
+[18:38:00] END memory_positive run=5 status=valid class=TP
+[18:38:00] START cpu_periodic_spikes run=4
+[18:51:08] END cpu_periodic_spikes run=4 status=valid class=FP
+[18:51:08] START cpu_boundary_51 run=2
+[19:03:45] END cpu_boundary_51 run=2 status=valid class=TP
+[19:03:45] START cpu_boundary_49 run=4
+[19:16:28] END cpu_boundary_49 run=4 status=valid class=FP
+[19:16:28] START memory_negative run=3
+[19:29:05] END memory_negative run=3 status=valid class=TN
+[19:29:05] START cpu_boundary_45 run=3
+[19:41:47] END cpu_boundary_45 run=3 status=valid class=TN
+[19:41:47] START cpu_boundary_55 run=3
+[19:54:30] END cpu_boundary_55 run=3 status=valid class=TP
+[19:54:30] START cpu_threshold_oscillation run=5
+[20:07:38] END cpu_threshold_oscillation run=5 status=valid class=TP
+[20:07:38] START cpu_threshold_oscillation run=2
+[20:20:47] END cpu_threshold_oscillation run=2 status=valid class=FN
+[20:20:47] START cpu_boundary_55 run=5
+[20:33:29] END cpu_boundary_55 run=5 status=valid class=TP
+[20:33:29] START cpu_negative run=1
+[20:46:06] END cpu_negative run=1 status=valid class=TN
+[20:46:06] START cpu_high_low_alternating run=8
+[21:04:15] END cpu_high_low_alternating run=8 status=valid class=TP
+[21:04:15] START cpu_threshold_oscillation run=4
+[21:17:29] END cpu_threshold_oscillation run=4 status=valid class=TP
+[21:17:29] START cpu_boundary_50 run=2
+[21:30:07] END cpu_boundary_50 run=2 status=valid class=FP
+[21:30:07] START cpu_positive run=3
+[21:42:49] END cpu_positive run=3 status=valid class=TP
+[21:42:49] START cpu_periodic_spikes run=8
+[21:55:58] END cpu_periodic_spikes run=8 status=valid class=FP
+[21:55:58] START cpu_periodic_spikes run=2
+[22:09:06] END cpu_periodic_spikes run=2 status=valid class=TN
+[22:09:06] START cpu_high_low_alternating run=4
+[22:27:15] END cpu_high_low_alternating run=4 status=valid class=TP
+[22:27:15] START cpu_high_low_alternating run=2
+[22:45:28] END cpu_high_low_alternating run=2 status=valid class=TP
+[22:45:28] START memory_positive run=4
+[22:58:05] END memory_positive run=4 status=valid class=TP
+[22:58:05] START cpu_boundary_51 run=5
+[23:10:48] END cpu_boundary_51 run=5 status=valid class=TP
+[23:10:48] START cpu_high_low_alternating run=7
+[23:28:56] END cpu_high_low_alternating run=7 status=valid class=TP
+[23:28:56] START cpu_boundary_49 run=5
+[23:41:38] END cpu_boundary_49 run=5 status=valid class=FP
+[23:41:38] START cpu_positive run=4
+[23:54:16] END cpu_positive run=4 status=valid class=TP
+[23:54:16] START cpu_periodic_spikes run=1
+[00:07:25] END cpu_periodic_spikes run=1 status=valid class=TN
+[00:07:25] START cpu_boundary_45 run=2
+[00:20:08] END cpu_boundary_45 run=2 status=valid class=TN
+[00:20:08] START memory_negative run=2
+[00:32:45] END memory_negative run=2 status=valid class=TN
+[00:32:45] START cpu_high_low_alternating run=6
+[00:50:59] END cpu_high_low_alternating run=6 status=valid class=TP
+[00:50:59] START cpu_periodic_spikes run=5
+[01:04:07] END cpu_periodic_spikes run=5 status=valid class=TN
+[01:04:07] START cpu_boundary_49 run=1
+[01:16:49] END cpu_boundary_49 run=1 status=valid class=FP
+[01:16:49] START cpu_periodic_spikes run=7
+[01:29:58] END cpu_periodic_spikes run=7 status=valid class=TN
+[01:29:58] START cpu_boundary_50 run=1
+[01:42:35] END cpu_boundary_50 run=1 status=valid class=FP
+[01:42:35] START cpu_boundary_50 run=3
+[01:55:17] END cpu_boundary_50 run=3 status=valid class=TN
+[01:55:17] START cpu_boundary_55 run=2
+[02:07:55] END cpu_boundary_55 run=2 status=valid class=TP
+[02:07:55] START cpu_threshold_oscillation run=8
+[02:21:08] END cpu_threshold_oscillation run=8 status=valid class=TP
+[02:21:08] START cpu_threshold_oscillation run=10
+[02:34:17] END cpu_threshold_oscillation run=10 status=valid class=FN
+[02:34:17] START cpu_threshold_oscillation run=1
+[02:47:25] END cpu_threshold_oscillation run=1 status=valid class=FN
+[02:47:25] START cpu_positive run=5
+[03:00:08] END cpu_positive run=5 status=valid class=TP
+[03:00:08] START cpu_periodic_spikes run=9
+[03:13:17] END cpu_periodic_spikes run=9 status=valid class=TN
+[03:13:17] START cpu_periodic_spikes run=10
+[03:26:25] END cpu_periodic_spikes run=10 status=valid class=TN
+[03:26:25] START cpu_high_low_alternating run=5
+[03:44:38] END cpu_high_low_alternating run=5 status=valid class=TP
+[03:44:38] START cpu_threshold_oscillation run=3
+[03:57:47] END cpu_threshold_oscillation run=3 status=valid class=TP
+[03:57:47] START cpu_positive run=2
+[04:10:29] END cpu_positive run=2 status=valid class=TP
+[04:10:29] START cpu_negative run=4
+[04:23:06] END cpu_negative run=4 status=valid class=TN
+[04:23:06] START cpu_boundary_51 run=3
+[04:35:49] END cpu_boundary_51 run=3 status=valid class=TP
+[04:35:49] START cpu_boundary_50 run=4
+[04:48:26] END cpu_boundary_50 run=4 status=valid class=FP
+[04:48:26] START cpu_periodic_spikes run=6
+[05:01:40] END cpu_periodic_spikes run=6 status=valid class=TN
+[05:01:40] START cpu_threshold_oscillation run=7
+[05:14:48] END cpu_threshold_oscillation run=7 status=valid class=TP
+[05:14:48] START memory_positive run=1
+[05:27:26] END memory_positive run=1 status=valid class=TP
+[05:27:26] START memory_positive run=3
+[05:40:08] END memory_positive run=3 status=valid class=TP
+[05:40:08] START memory_negative run=1
+[05:52:45] END memory_negative run=1 status=valid class=TN
+[05:52:45] START cpu_high_low_alternating run=9
+[06:10:59] END cpu_high_low_alternating run=9 status=valid class=TP
+[06:10:59] START cpu_threshold_oscillation run=6
+[06:24:07] END cpu_threshold_oscillation run=6 status=valid class=TP
+[06:24:07] START memory_negative run=4
+[06:36:50] END memory_negative run=4 status=valid class=TN
+[06:36:50] START cpu_boundary_45 run=4
+[06:49:27] END cpu_boundary_45 run=4 status=valid class=TN
+[06:49:27] START cpu_positive run=1
+[07:02:10] END cpu_positive run=1 status=valid class=TP
+[07:02:10] START cpu_high_low_alternating run=1
+[07:20:18] END cpu_high_low_alternating run=1 status=valid class=TP
+[07:20:18] START cpu_boundary_50 run=5
+[07:32:55] END cpu_boundary_50 run=5 status=valid class=FP
+[07:32:55] START cpu_boundary_55 run=1
+[07:45:37] END cpu_boundary_55 run=1 status=valid class=TP
+[07:45:37] START cpu_boundary_51 run=1
+[07:58:15] END cpu_boundary_51 run=1 status=valid class=TP
+[07:58:15] START cpu_high_low_alternating run=3
+[08:16:28] END cpu_high_low_alternating run=3 status=valid class=TP
+[08:16:28] START cpu_negative run=5
+[08:29:05] END cpu_negative run=5 status=valid class=TN
+[08:29:05] START cpu_boundary_51 run=4
+[08:41:47] END cpu_boundary_51 run=4 status=valid class=TP
+[08:41:47] START cpu_boundary_49 run=2
+[08:54:25] END cpu_boundary_49 run=2 status=valid class=FP
+[08:54:25] START cpu_boundary_55 run=4
+[09:07:07] END cpu_boundary_55 run=4 status=valid class=TP
+[09:07:07] START memory_positive run=2
+[09:19:50] END memory_positive run=2 status=valid class=TP
+Counter({'valid': 75})
+Consolidated replay at 0.50: 75/75 = 100.00%
+Raw-simulated replay at 0.50: 65/75 = 86.67%

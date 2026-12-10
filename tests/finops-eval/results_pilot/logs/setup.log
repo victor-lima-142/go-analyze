@@ -1,0 +1,251 @@
+* [mba-finops] minikube v1.38.1 on Ubuntu 26.04
+* Using the docker driver based on user configuration
+! Starting v1.39.0, minikube will default to "containerd" container runtime. See #21973 for more info.
+* Using Docker driver with root privileges
+* Starting "mba-finops" primary control-plane node in "mba-finops" cluster
+* Pulling base image v0.0.50 ...
+* minikube 1.39.0 is available! Download it: https://github.com/kubernetes/minikube/releases/tag/v1.39.0
+* To disable this notice, run: 'minikube config set WantUpdateNotification false'
+
+* Configuring bridge CNI (Container Networking Interface) ...
+* Verifying Kubernetes components...
+  - Using image gcr.io/k8s-minikube/storage-provisioner:v5
+* Enabled addons: storage-provisioner, default-storageclass
+
+! /home/victor-reboredo/.local/share/mise/installs/kubectl/latest/kubectl is version 1.37.3, which may have incompatibilities with Kubernetes 1.35.1.
+  - Want kubectl v1.35.1? Try 'minikube kubectl -- get pods -A'
+* Done! kubectl is now configured to use "mba-finops" cluster and "default" namespace by default
+namespace/monitoring created
+namespace/finops-system created
+namespace/finops-test created
+secret/finops-secrets created
+Release "monitoring" does not exist. Installing it now.
+Pulled: ghcr.io/prometheus-community/charts/kube-prometheus-stack:91.4.0
+Digest: sha256:0032315f2580f488ce433ff9d18de24ce631857ff7f1d73693171eeeb7affd52
+NAME: monitoring
+LAST DEPLOYED: Wed Dec  9 13:23:10 2026
+NAMESPACE: monitoring
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+kube-prometheus-stack has been installed. Check its status by running:
+  kubectl --namespace monitoring get pods -l "release=monitoring"
+
+Get Grafana 'admin' user password by running:
+
+  kubectl --namespace monitoring get secrets monitoring-grafana -o jsonpath="{.data.admin-password}" | base64 -d ; echo
+
+Access Grafana local instance:
+
+  export POD_NAME=$(kubectl --namespace monitoring get pod -l "app.kubernetes.io/name=grafana,app.kubernetes.io/instance=monitoring" -oname)
+  kubectl --namespace monitoring port-forward $POD_NAME 3000
+
+Get your grafana admin user password by running:
+
+  kubectl get secret --namespace monitoring -l app.kubernetes.io/component=admin-secret -o jsonpath="{.items[0].data.admin-password}" | base64 --decode ; echo
+
+
+Visit https://github.com/prometheus-operator/kube-prometheus for instructions on how to create & configure Alertmanager and Prometheus instances using the Operator.
+deployment.apps/postgres created
+service/postgres created
+Waiting for deployment "postgres" rollout to finish: 0 of 1 updated replicas are available...
+deployment "postgres" successfully rolled out
+ERROR: failed to build: unable to prepare context: path "/home/victor-reboredo/Documents/mba/go-analyze/tests/finops-eval/../../go-analyze" not found
+* [mba-finops] minikube v1.38.1 on Ubuntu 26.04
+* Using the docker driver based on existing profile
+* Starting "mba-finops" primary control-plane node in "mba-finops" cluster
+* Pulling base image v0.0.50 ...
+* Verifying Kubernetes components...
+  - Using image gcr.io/k8s-minikube/storage-provisioner:v5
+* Enabled addons: storage-provisioner, default-storageclass
+
+! /home/victor-reboredo/.local/share/mise/installs/kubectl/latest/kubectl is version 1.37.3, which may have incompatibilities with Kubernetes 1.35.1.
+  - Want kubectl v1.35.1? Try 'minikube kubectl -- get pods -A'
+* Done! kubectl is now configured to use "mba-finops" cluster and "default" namespace by default
+namespace/monitoring unchanged
+namespace/finops-system unchanged
+namespace/finops-test unchanged
+secret/finops-secrets configured
+Pulled: ghcr.io/prometheus-community/charts/kube-prometheus-stack:91.4.0
+Digest: sha256:0032315f2580f488ce433ff9d18de24ce631857ff7f1d73693171eeeb7affd52
+Release "monitoring" has been upgraded. Happy Helming!
+NAME: monitoring
+LAST DEPLOYED: Wed Dec  9 13:26:47 2026
+NAMESPACE: monitoring
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+NOTES:
+kube-prometheus-stack has been installed. Check its status by running:
+  kubectl --namespace monitoring get pods -l "release=monitoring"
+
+Get Grafana 'admin' user password by running:
+
+  kubectl --namespace monitoring get secrets monitoring-grafana -o jsonpath="{.data.admin-password}" | base64 -d ; echo
+
+Access Grafana local instance:
+
+  export POD_NAME=$(kubectl --namespace monitoring get pod -l "app.kubernetes.io/name=grafana,app.kubernetes.io/instance=monitoring" -oname)
+  kubectl --namespace monitoring port-forward $POD_NAME 3000
+
+Get your grafana admin user password by running:
+
+  kubectl get secret --namespace monitoring -l app.kubernetes.io/component=admin-secret -o jsonpath="{.items[0].data.admin-password}" | base64 --decode ; echo
+
+
+Visit https://github.com/prometheus-operator/kube-prometheus for instructions on how to create & configure Alertmanager and Prometheus instances using the Operator.
+deployment.apps/postgres unchanged
+service/postgres unchanged
+deployment "postgres" successfully rolled out
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 507B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/alpine:latest
+#2 DONE 1.8s
+
+#3 [internal] load metadata for docker.io/library/golang:1.26.2-alpine
+#3 DONE 1.8s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [stage-1 1/6] FROM docker.io/library/alpine:latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+#5 resolve docker.io/library/alpine:latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc 0.0s done
+#5 sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 0B / 3.87MB 0.2s
+#5 ...
+
+#6 [internal] load build context
+#6 transferring context: 194.06MB 1.0s done
+#6 DONE 1.0s
+
+#7 [builder 1/7] FROM docker.io/library/golang:1.26.2-alpine@sha256:f85330846cde1e57ca9ec309382da3b8e6ae3ab943d2739500e08c86393a21b1
+#7 resolve docker.io/library/golang:1.26.2-alpine@sha256:f85330846cde1e57ca9ec309382da3b8e6ae3ab943d2739500e08c86393a21b1 0.0s done
+#7 sha256:973f1b4898e9c2c22c54ff9d1bc2e2d45d59d4c2e53c60281dde84ef43df4c79 126B / 126B 0.6s done
+#7 sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f 0B / 67.22MB 1.1s
+#7 sha256:4c3aca1499f06ff02939c8f744463049feecb3965f1319b86b5e91790a9631e6 290.24kB / 290.24kB 0.9s done
+#7 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 0B / 3.86MB 0.5s
+#7 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 1.05MB / 3.86MB 0.8s
+#7 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 2.10MB / 3.86MB 1.1s
+#7 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 3.15MB / 3.86MB 1.4s
+#7 sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f 4.19MB / 67.22MB 2.1s
+#7 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 3.86MB / 3.86MB 1.5s done
+#7 extracting sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 0.0s done
+#7 extracting sha256:4c3aca1499f06ff02939c8f744463049feecb3965f1319b86b5e91790a9631e6 0.0s done
+#7 sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f 8.39MB / 67.22MB 2.9s
+#7 ...
+
+#5 [stage-1 1/6] FROM docker.io/library/alpine:latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+#5 sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 3.87MB / 3.87MB 3.6s done
+#5 extracting sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 0.0s done
+#5 DONE 3.7s
+
+#7 [builder 1/7] FROM docker.io/library/golang:1.26.2-alpine@sha256:f85330846cde1e57ca9ec309382da3b8e6ae3ab943d2739500e08c86393a21b1
+#7 sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f 13.63MB / 67.22MB 3.8s
+#7 sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f 17.83MB / 67.22MB 4.4s
+#7 sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f 22.02MB / 67.22MB 5.0s
+#7 sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f 26.21MB / 67.22MB 5.6s
+#7 sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f 30.41MB / 67.22MB 6.2s
+#7 sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f 34.60MB / 67.22MB 6.8s
+#7 sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f 38.80MB / 67.22MB 7.2s
+#7 sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f 42.99MB / 67.22MB 7.7s
+#7 sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f 48.23MB / 67.22MB 8.1s
+#7 sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f 52.43MB / 67.22MB 8.6s
+#7 sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f 56.62MB / 67.22MB 9.0s
+#7 sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f 60.82MB / 67.22MB 9.5s
+#7 sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f 65.01MB / 67.22MB 10.2s
+#7 sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f 67.22MB / 67.22MB 10.5s done
+#7 extracting sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f
+#7 extracting sha256:b55da06e3b41084804b2e5dbba71d35d26478b19ba8055d07a393cae22e9935f 1.4s done
+#7 DONE 12.0s
+
+#8 [stage-1 2/6] RUN apk --no-cache add ca-certificates
+#8 ...
+
+#7 [builder 1/7] FROM docker.io/library/golang:1.26.2-alpine@sha256:f85330846cde1e57ca9ec309382da3b8e6ae3ab943d2739500e08c86393a21b1
+#7 extracting sha256:973f1b4898e9c2c22c54ff9d1bc2e2d45d59d4c2e53c60281dde84ef43df4c79 done
+#7 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+#7 DONE 12.0s
+
+#9 [builder 2/7] RUN apk --no-cache add ca-certificates git
+#9 ...
+
+#8 [stage-1 2/6] RUN apk --no-cache add ca-certificates
+#8 8.970 (1/1) Installing ca-certificates (20261020-r0)
+#8 9.170 Executing busybox-1.38.0-r9.trigger
+#8 9.173 Executing ca-certificates-20261020-r0.trigger
+#8 9.192 OK: 8447 KiB in 17 packages
+#8 DONE 9.7s
+
+#10 [stage-1 3/6] WORKDIR /app
+#10 DONE 0.0s
+
+#9 [builder 2/7] RUN apk --no-cache add ca-certificates git
+#9 1.954 ( 1/12) Installing brotli-libs (1.2.1-r0)
+#9 2.182 ( 2/12) Installing c-ares (1.34.9-r0)
+#9 2.301 ( 3/12) Installing libunistring (1.4.1-r0)
+#9 2.587 ( 4/12) Installing libidn2 (2.3.8-r0)
+#9 2.698 ( 5/12) Installing nghttp2-libs (1.69.0-r0)
+#9 2.763 ( 6/12) Installing libpsl (0.21.5-r3)
+#9 2.819 ( 7/12) Installing zstd-libs (1.6.0-r1)
+#9 2.973 ( 8/12) Installing libcurl (8.23.0-r0)
+#9 3.155 ( 9/12) Installing libexpat (2.11.0-r0)
+#9 3.231 (10/12) Installing pcre2 (10.49-r0)
+#9 3.384 (11/12) Installing git (2.52.1-r0)
+#9 4.857 (12/12) Installing git-init-template (2.52.1-r0)
+#9 4.910 Executing busybox-1.37.0-r30.trigger
+#9 4.921 OK: 20.5 MiB in 29 packages
+#9 DONE 5.0s
+
+#11 [builder 3/7] WORKDIR /app
+#11 DONE 0.0s
+
+#12 [builder 4/7] COPY go.mod go.sum ./
+#12 DONE 0.0s
+
+#13 [builder 5/7] RUN go mod download
+#13 DONE 22.1s
+
+#14 [builder 6/7] COPY . .
+#14 DONE 0.6s
+
+#15 [builder 7/7] RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build     -ldflags="-w -s"     -o main ./cmd/main.go
+#15 DONE 10.1s
+
+#16 [stage-1 4/6] COPY --from=builder /app/main .
+#16 DONE 0.0s
+
+#17 [stage-1 5/6] COPY entrypoint.sh .
+#17 DONE 0.0s
+
+#18 [stage-1 6/6] RUN chmod +x entrypoint.sh
+#18 DONE 0.1s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 0.9s done
+#19 exporting manifest sha256:c0d6398cba84590ca6b5c73761bbd3e9bd6d14fd02817321eb2492bcf267ab3c done
+#19 exporting config sha256:f0fd0bdaf18780149dd45ec5adf742419fa6c1f0f044544b6a0cbe080c19e3bc done
+#19 exporting attestation manifest sha256:b604ef70266a336b0e4607ec3ce791d918268801ad6b2b7fca2d625b5b2ee11a done
+#19 exporting manifest list sha256:8d62be0c30ffefc4734d66e8bcc1f507ade27fcb4826fd2941b2d767de4a17bc done
+#19 naming to docker.io/library/go-analyze:finops-eval-20260919-v2 done
+#19 unpacking to docker.io/library/go-analyze:finops-eval-20260919-v2
+#19 unpacking to docker.io/library/go-analyze:finops-eval-20260919-v2 0.2s done
+#19 DONE 1.1s
+
+View build details: docker-desktop://dashboard/build/default/default/yjiicg49p4xhkxdkeac0yrado
+configmap/go-analyze-config created
+deployment.apps/go-analyze created
+service/go-analyze created
+Waiting for deployment "go-analyze" rollout to finish: 0 of 1 updated replicas are available...
+deployment "go-analyze" successfully rolled out
+pod/monitoring-kube-prometheus-operator-7bc7fd7f97-9k5mn condition met
+pod/monitoring-kube-state-metrics-6d8ffd8867-7ptdh condition met
+pod/prometheus-monitoring-kube-prometheus-prometheus-0 condition met
+setup complete for mba-finops
