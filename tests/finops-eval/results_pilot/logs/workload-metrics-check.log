@@ -1,0 +1,66 @@
+pod/finops-metrics-check created
+pod/finops-metrics-check condition met
+{
+  "CPU request": [
+    {
+      "metric": {
+        "__name__": "kube_pod_container_resource_requests",
+        "container": "probe",
+        "endpoint": "http",
+        "instance": "10.244.0.9:8080",
+        "job": "kube-state-metrics",
+        "namespace": "finops-test",
+        "node": "mba-finops",
+        "pod": "finops-metrics-check",
+        "resource": "cpu",
+        "service": "monitoring-kube-state-metrics",
+        "uid": "e575367f-e25c-4aed-8485-b8d8b80d7906",
+        "unit": "core"
+      },
+      "value": [
+        1796834680.446,
+        "0.1"
+      ]
+    }
+  ],
+  "CPU usage": [
+    {
+      "metric": {
+        "container": "probe",
+        "endpoint": "https-metrics",
+        "instance": "192.168.49.2:10250",
+        "job": "kubelet",
+        "metrics_path": "/metrics/resource",
+        "namespace": "finops-test",
+        "node": "mba-finops",
+        "pod": "finops-metrics-check",
+        "service": "monitoring-kube-prometheus-kubelet"
+      },
+      "value": [
+        1796834680.521,
+        "0"
+      ]
+    }
+  ],
+  "memory usage": [
+    {
+      "metric": {
+        "__name__": "container_memory_working_set_bytes",
+        "container": "probe",
+        "endpoint": "https-metrics",
+        "instance": "192.168.49.2:10250",
+        "job": "kubelet",
+        "metrics_path": "/metrics/resource",
+        "namespace": "finops-test",
+        "node": "mba-finops",
+        "pod": "finops-metrics-check",
+        "service": "monitoring-kube-prometheus-kubelet"
+      },
+      "value": [
+        1796834680.601,
+        "933888"
+      ]
+    }
+  ]
+}
+pod "finops-metrics-check" deleted from finops-test namespace

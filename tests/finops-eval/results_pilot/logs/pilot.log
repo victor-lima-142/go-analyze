@@ -1,0 +1,83 @@
+frotta-frotta-1
+port-forwards started: 8081 9090 55432
+{"checks":{"db":"ok","prometheus":"ok"},"status":"ok"}
+
+Prometheus Server is Ready.
+PostgreSQL responded on 55432.
+{
+  "timestamp": "2026-12-09T16:48:12.216603+00:00",
+  "checks": [
+    {
+      "name": "kubectl_context",
+      "ok": true,
+      "detail": "mba-finops"
+    },
+    {
+      "name": "namespace",
+      "ok": true,
+      "detail": "namespace/finops-test"
+    },
+    {
+      "name": "healthz",
+      "ok": true,
+      "detail": {
+        "checks": {
+          "db": "ok",
+          "prometheus": "ok"
+        },
+        "status": "ok"
+      }
+    },
+    {
+      "name": "metrics",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "prometheus_ready",
+      "ok": true,
+      "detail": "Prometheus Server is Ready."
+    },
+    {
+      "name": "metric:kube_pod_container_resource_requests",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "metric:container_cpu_usage_seconds_total",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "metric:container_memory_working_set_bytes",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "reset_authenticated",
+      "ok": true,
+      "detail": true
+    }
+  ],
+  "ok": true
+}
+{"ok": true, "passed": 29, "total": 29, "semantic": {"ratios_in_range": true, "cost_sum": true}}
+[13:48:13] START cpu_boundary_45 run=1
+[14:00:45] END cpu_boundary_45 run=1 status=valid class=TN
+[14:00:45] START cpu_boundary_51 run=1
+[14:13:28] END cpu_boundary_51 run=1 status=valid class=TP
+[14:13:28] START cpu_boundary_55 run=1
+[14:26:04] END cpu_boundary_55 run=1 status=valid class=TP
+[14:26:04] START cpu_periodic_spikes run=1
+[14:39:18] END cpu_periodic_spikes run=1 status=valid class=TP
+[14:39:18] START cpu_high_low_alternating run=1
+[14:57:26] END cpu_high_low_alternating run=1 status=valid class=TP
+[14:57:26] START cpu_boundary_50 run=1
+[15:10:09] END cpu_boundary_50 run=1 status=valid class=FP
+[15:10:09] START cpu_threshold_oscillation run=1
+[15:23:17] END cpu_threshold_oscillation run=1 status=valid class=TP
+[15:23:17] START cpu_boundary_49 run=1
+[15:35:59] END cpu_boundary_49 run=1 status=valid class=FP
+frotta-frotta-1
+cpu_boundary_45-01 replay=True, actual=False, max sustained=300s, detected_at=
+Consolidated replay at 0.50: 7/8 = 87.50%

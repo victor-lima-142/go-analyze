@@ -1,0 +1,2922 @@
+{
+  "record": {
+    "scenario": "cpu_boundary_45",
+    "label": "negative",
+    "planned_label": "negative",
+    "group": "boundary",
+    "expected_behavior": "Steady CPU load targets a waste ratio near 0.45.",
+    "indicator": "cpu_waste_ratio",
+    "run": 2,
+    "status": "valid",
+    "notified": false,
+    "cross_notification": false,
+    "ground_truth_label": "negative",
+    "gt_max_sustained_seconds": 250.0,
+    "ratio_matches_plan": true,
+    "cost_positive_check": true,
+    "sum_ok": true,
+    "indicator_value": 0.4501,
+    "cpu_cost_usd": 13.1181,
+    "memory_cost_usd": 0.0064,
+    "total_cost_usd": 13.1245,
+    "detected_at": null,
+    "measurement_start_utc": "2026-12-10T03:08:06.993466+00:00",
+    "measurement_end_utc": "2026-12-10T03:20:06.993527+00:00",
+    "observed_sustained_at_detection": null,
+    "observed_sustained_final": 0.0,
+    "detection_latency_seconds": null,
+    "scrapes_count": 76,
+    "consolidations_count": 25,
+    "audited_scrapes_count": 76,
+    "skipped_scrapes_count": 0,
+    "audit_reported_usd": 1187.392,
+    "audit_recalculated_usd": 1187.3914,
+    "error_percent": 0.0001,
+    "within_tolerance": true,
+    "started_at": "2026-12-10T03:07:25.989347+00:00",
+    "timestamp": "2026-12-10T03:20:07.176328+00:00",
+    "error": "",
+    "classification": "TN"
+  },
+  "indicator_item": {
+    "namespace": "finops-test",
+    "pod": "cpu-boundary-45",
+    "container": "stress",
+    "cpu_requested_cores": 1,
+    "cpu_used_cores": 0.5499124203876566,
+    "cpu_limit_cores": 1.5,
+    "memory_requested_bytes": 8388608,
+    "memory_used_bytes": 6238208,
+    "memory_limit_bytes": 67108864,
+    "cpu_waste_ratio": 0.4501,
+    "mem_waste_ratio": 0.2563,
+    "cpu_projected_monthly_waste_usd": 13.1181,
+    "memory_projected_monthly_waste_usd": 0.0064,
+    "projected_monthly_waste_usd": 13.1245
+  },
+  "classification_item": {
+    "namespace": "finops-test",
+    "pod": "cpu-boundary-45",
+    "container": "stress",
+    "cpu_requested_cores": 1,
+    "cpu_used_cores": 0.5499,
+    "cpu_limit_cores": 1.5,
+    "memory_requested_bytes": 8388608,
+    "memory_used_bytes": 6238208,
+    "memory_limit_bytes": 67108864,
+    "cpu_waste_ratio": 0.4501,
+    "mem_waste_ratio": 0.2563,
+    "cpu_projected_monthly_waste_usd": 13.1181,
+    "memory_projected_monthly_waste_usd": 0.0064,
+    "projected_monthly_waste_usd": 13.1245
+  },
+  "audit": {
+    "audit_type": "internal_consistency",
+    "window": "30m0s",
+    "start_at": "2026-12-10T02:50:07Z",
+    "end_at": "2026-12-10T03:20:07Z",
+    "scrapes_count": 76,
+    "audited_scrapes_count": 76,
+    "skipped_scrapes_count": 0,
+    "conclusive": true,
+    "cost_model": "aws-fargate-us-east-1-static",
+    "reported_projected_monthly_waste_usd": 1187.392,
+    "recalculated_projected_monthly_waste_usd": 1187.3914,
+    "reported_cpu_projected_monthly_waste_usd": 1186.9252,
+    "recalculated_cpu_projected_monthly_waste_usd": 1186.9246,
+    "reported_memory_projected_monthly_waste_usd": 0.4668,
+    "recalculated_memory_projected_monthly_waste_usd": 0.4668,
+    "absolute_error_usd": 0.0006,
+    "error_percent": 0.0001,
+    "within_10pct_tolerance": true
+  },
+  "consolidated": {
+    "content": [
+      {
+        "id": 1285,
+        "consolidated_at": "2026-12-10T03:19:37Z",
+        "timestamp": "2026-12-10T03:19:37Z",
+        "start_time": "2026-12-10T03:17:37Z",
+        "end_time": "2026-12-10T03:19:37Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.4501,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1181,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.1245
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.5499,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.5499,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.4501,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 13.1181,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 13.1245
+          }
+        ]
+      },
+      {
+        "id": 1284,
+        "consolidated_at": "2026-12-10T03:19:07Z",
+        "timestamp": "2026-12-10T03:19:07Z",
+        "start_time": "2026-12-10T03:17:07Z",
+        "end_time": "2026-12-10T03:19:07Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.45,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1168,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.1232
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.55,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.55,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.45,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 13.1168,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 13.1232
+          }
+        ]
+      },
+      {
+        "id": 1283,
+        "consolidated_at": "2026-12-10T03:18:37Z",
+        "timestamp": "2026-12-10T03:18:37Z",
+        "start_time": "2026-12-10T03:16:37Z",
+        "end_time": "2026-12-10T03:18:37Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.4501,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1182,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.1246
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.5499,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.5499,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.4501,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 13.1182,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 13.1246
+          }
+        ]
+      },
+      {
+        "id": 1282,
+        "consolidated_at": "2026-12-10T03:18:07Z",
+        "timestamp": "2026-12-10T03:18:07Z",
+        "start_time": "2026-12-10T03:16:07Z",
+        "end_time": "2026-12-10T03:18:07Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.4501,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1176,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.124
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.5499,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.5499,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.4501,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 13.1176,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 13.124
+          }
+        ]
+      },
+      {
+        "id": 1281,
+        "consolidated_at": "2026-12-10T03:17:37Z",
+        "timestamp": "2026-12-10T03:17:37Z",
+        "start_time": "2026-12-10T03:15:37Z",
+        "end_time": "2026-12-10T03:17:37Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.4501,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1175,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.1239
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.5499,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.5499,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.4501,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 13.1175,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 13.1239
+          }
+        ]
+      },
+      {
+        "id": 1280,
+        "consolidated_at": "2026-12-10T03:17:07Z",
+        "timestamp": "2026-12-10T03:17:07Z",
+        "start_time": "2026-12-10T03:15:07Z",
+        "end_time": "2026-12-10T03:17:07Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.4501,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1187,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.1251
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.5499,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.5499,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.4501,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 13.1187,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 13.1251
+          }
+        ]
+      },
+      {
+        "id": 1279,
+        "consolidated_at": "2026-12-10T03:16:37Z",
+        "timestamp": "2026-12-10T03:16:37Z",
+        "start_time": "2026-12-10T03:14:37Z",
+        "end_time": "2026-12-10T03:16:37Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.4501,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1187,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.1251
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.5499,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.5499,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.4501,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 13.1187,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 13.1251
+          }
+        ]
+      },
+      {
+        "id": 1278,
+        "consolidated_at": "2026-12-10T03:16:07Z",
+        "timestamp": "2026-12-10T03:16:07Z",
+        "start_time": "2026-12-10T03:14:07Z",
+        "end_time": "2026-12-10T03:16:07Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.4501,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1172,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.1236
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.5499,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.5499,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.4501,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 13.1172,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 13.1236
+          }
+        ]
+      },
+      {
+        "id": 1277,
+        "consolidated_at": "2026-12-10T03:15:37Z",
+        "timestamp": "2026-12-10T03:15:37Z",
+        "start_time": "2026-12-10T03:13:37Z",
+        "end_time": "2026-12-10T03:15:37Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.4501,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1169,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.1233
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.5499,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.55,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.45,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 13.1169,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 13.1233
+          }
+        ]
+      },
+      {
+        "id": 1276,
+        "consolidated_at": "2026-12-10T03:15:07Z",
+        "timestamp": "2026-12-10T03:15:07Z",
+        "start_time": "2026-12-10T03:13:07Z",
+        "end_time": "2026-12-10T03:15:07Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.45,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1148,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.1212
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.55,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.55,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.45,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 13.1148,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 13.1212
+          }
+        ]
+      },
+      {
+        "id": 1275,
+        "consolidated_at": "2026-12-10T03:14:37Z",
+        "timestamp": "2026-12-10T03:14:37Z",
+        "start_time": "2026-12-10T03:12:37Z",
+        "end_time": "2026-12-10T03:14:37Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.4542,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.2378,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.2442
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.5458,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.5458,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.4542,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 13.2378,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 13.2442
+          }
+        ]
+      },
+      {
+        "id": 1274,
+        "consolidated_at": "2026-12-10T03:14:07Z",
+        "timestamp": "2026-12-10T03:14:07Z",
+        "start_time": "2026-12-10T03:12:07Z",
+        "end_time": "2026-12-10T03:14:07Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.468,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.7584,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.7648
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.532,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.528,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.472,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 13.7584,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 13.7648
+          },
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-periodic-spikes",
+            "container": "stress",
+            "cpu_requested_cores": 0,
+            "cpu_used_cores": 0.0491,
+            "memory_requested_bytes": 0,
+            "memory_used_bytes": 0,
+            "cpu_waste_ratio": 0,
+            "mem_waste_ratio": 0,
+            "cpu_projected_monthly_waste_usd": 0,
+            "memory_projected_monthly_waste_usd": 0,
+            "projected_monthly_waste_usd": 0
+          }
+        ]
+      },
+      {
+        "id": 1273,
+        "consolidated_at": "2026-12-10T03:13:37Z",
+        "timestamp": "2026-12-10T03:13:37Z",
+        "start_time": "2026-12-10T03:11:37Z",
+        "end_time": "2026-12-10T03:13:37Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.4714,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 14.6784,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 14.6848
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.5286,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.4964,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.5036,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 14.6784,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 14.6848
+          },
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-periodic-spikes",
+            "container": "stress",
+            "cpu_requested_cores": 0,
+            "cpu_used_cores": 0.0966,
+            "memory_requested_bytes": 0,
+            "memory_used_bytes": 0,
+            "cpu_waste_ratio": 0,
+            "mem_waste_ratio": 0,
+            "cpu_projected_monthly_waste_usd": 0,
+            "memory_projected_monthly_waste_usd": 0,
+            "projected_monthly_waste_usd": 0
+          }
+        ]
+      },
+      {
+        "id": 1272,
+        "consolidated_at": "2026-12-10T03:13:07Z",
+        "timestamp": "2026-12-10T03:13:07Z",
+        "start_time": "2026-12-10T03:11:07Z",
+        "end_time": "2026-12-10T03:13:07Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.467,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 15.9998,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 16.0062
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.533,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.451,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.549,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 15.9998,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 16.0062
+          },
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-periodic-spikes",
+            "container": "stress",
+            "cpu_requested_cores": 0,
+            "cpu_used_cores": 0.1406,
+            "memory_requested_bytes": 0,
+            "memory_used_bytes": 0,
+            "cpu_waste_ratio": 0,
+            "mem_waste_ratio": 0,
+            "cpu_projected_monthly_waste_usd": 0,
+            "memory_projected_monthly_waste_usd": 0,
+            "projected_monthly_waste_usd": 0
+          }
+        ]
+      },
+      {
+        "id": 1271,
+        "consolidated_at": "2026-12-10T03:12:37Z",
+        "timestamp": "2026-12-10T03:12:37Z",
+        "start_time": "2026-12-10T03:10:37Z",
+        "end_time": "2026-12-10T03:12:37Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.4636,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 17.5973,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 17.6037
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.5364,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.3962,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.6038,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 17.5973,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 17.6037
+          },
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-periodic-spikes",
+            "container": "stress",
+            "cpu_requested_cores": 0,
+            "cpu_used_cores": 0.1682,
+            "memory_requested_bytes": 0,
+            "memory_used_bytes": 0,
+            "cpu_waste_ratio": 0,
+            "mem_waste_ratio": 0,
+            "cpu_projected_monthly_waste_usd": 0,
+            "memory_projected_monthly_waste_usd": 0,
+            "projected_monthly_waste_usd": 0
+          }
+        ]
+      },
+      {
+        "id": 1270,
+        "consolidated_at": "2026-12-10T03:12:07Z",
+        "timestamp": "2026-12-10T03:12:07Z",
+        "start_time": "2026-12-10T03:10:07Z",
+        "end_time": "2026-12-10T03:12:07Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.4575,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 19.1997,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 19.2061
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.5425,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.3412,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.6588,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 19.1997,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 19.2061
+          },
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-periodic-spikes",
+            "container": "stress",
+            "cpu_requested_cores": 0,
+            "cpu_used_cores": 0.2013,
+            "memory_requested_bytes": 0,
+            "memory_used_bytes": 0,
+            "cpu_waste_ratio": 0,
+            "mem_waste_ratio": 0,
+            "cpu_projected_monthly_waste_usd": 0,
+            "memory_projected_monthly_waste_usd": 0,
+            "projected_monthly_waste_usd": 0
+          }
+        ]
+      },
+      {
+        "id": 1269,
+        "consolidated_at": "2026-12-10T03:11:37Z",
+        "timestamp": "2026-12-10T03:11:37Z",
+        "start_time": "2026-12-10T03:09:37Z",
+        "end_time": "2026-12-10T03:11:37Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.4683,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 20.8023,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 20.8087
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.5317,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.2863,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.7137,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 20.8023,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 20.8087
+          },
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-periodic-spikes",
+            "container": "stress",
+            "cpu_requested_cores": 0,
+            "cpu_used_cores": 0.2455,
+            "memory_requested_bytes": 0,
+            "memory_used_bytes": 0,
+            "cpu_waste_ratio": 0,
+            "mem_waste_ratio": 0,
+            "cpu_projected_monthly_waste_usd": 0,
+            "memory_projected_monthly_waste_usd": 0,
+            "projected_monthly_waste_usd": 0
+          }
+        ]
+      },
+      {
+        "id": 1268,
+        "consolidated_at": "2026-12-10T03:11:07Z",
+        "timestamp": "2026-12-10T03:11:07Z",
+        "start_time": "2026-12-10T03:09:07Z",
+        "end_time": "2026-12-10T03:11:07Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.4934,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 22.406,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 22.4124
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.5066,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.2312,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.7688,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 22.406,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 22.4124
+          },
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-periodic-spikes",
+            "container": "stress",
+            "cpu_requested_cores": 0,
+            "cpu_used_cores": 0.2754,
+            "memory_requested_bytes": 0,
+            "memory_used_bytes": 0,
+            "cpu_waste_ratio": 0,
+            "mem_waste_ratio": 0,
+            "cpu_projected_monthly_waste_usd": 0,
+            "memory_projected_monthly_waste_usd": 0,
+            "projected_monthly_waste_usd": 0
+          }
+        ]
+      },
+      {
+        "id": 1267,
+        "consolidated_at": "2026-12-10T03:10:37Z",
+        "timestamp": "2026-12-10T03:10:37Z",
+        "start_time": "2026-12-10T03:08:37Z",
+        "end_time": "2026-12-10T03:10:37Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.5174,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 24.0088,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 24.0152
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.4826,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.1762,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.8238,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 24.0088,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 24.0152
+          },
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-periodic-spikes",
+            "container": "stress",
+            "cpu_requested_cores": 0,
+            "cpu_used_cores": 0.3064,
+            "memory_requested_bytes": 0,
+            "memory_used_bytes": 0,
+            "cpu_waste_ratio": 0,
+            "mem_waste_ratio": 0,
+            "cpu_projected_monthly_waste_usd": 0,
+            "memory_projected_monthly_waste_usd": 0,
+            "projected_monthly_waste_usd": 0
+          }
+        ]
+      },
+      {
+        "id": 1266,
+        "consolidated_at": "2026-12-10T03:10:07Z",
+        "timestamp": "2026-12-10T03:10:07Z",
+        "start_time": "2026-12-10T03:08:07Z",
+        "end_time": "2026-12-10T03:10:07Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.528,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 25.663,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 25.6694
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.472,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6238208
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.1195,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.8805,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 25.663,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 25.6694
+          },
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-periodic-spikes",
+            "container": "stress",
+            "cpu_requested_cores": 0,
+            "cpu_used_cores": 0.3525,
+            "memory_requested_bytes": 0,
+            "memory_used_bytes": 0,
+            "cpu_waste_ratio": 0,
+            "mem_waste_ratio": 0,
+            "cpu_projected_monthly_waste_usd": 0,
+            "memory_projected_monthly_waste_usd": 0,
+            "projected_monthly_waste_usd": 0
+          }
+        ]
+      },
+      {
+        "id": 1265,
+        "consolidated_at": "2026-12-10T03:09:37Z",
+        "timestamp": "2026-12-10T03:09:37Z",
+        "start_time": "2026-12-10T03:07:37Z",
+        "end_time": "2026-12-10T03:09:37Z",
+        "scrapes_count": 12,
+        "indicators": {
+          "cpu_waste_ratio": 0.3546,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 19.8614,
+          "memory_projected_monthly_waste_usd": 0.0048,
+          "projected_monthly_waste_usd": 19.8662
+        },
+        "inputs": {
+          "total_cpu_requested": 0.75,
+          "total_cpu_used": 0.4841,
+          "total_memory_requested_bytes": 6291456,
+          "total_memory_used_bytes": 4678656
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.0914,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.9086,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 26.4818,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 26.4882
+          },
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-periodic-spikes",
+            "container": "stress",
+            "cpu_requested_cores": 0,
+            "cpu_used_cores": 0.4155,
+            "memory_requested_bytes": 0,
+            "memory_used_bytes": 0,
+            "cpu_waste_ratio": 0,
+            "mem_waste_ratio": 0,
+            "cpu_projected_monthly_waste_usd": 0,
+            "memory_projected_monthly_waste_usd": 0,
+            "projected_monthly_waste_usd": 0
+          }
+        ]
+      },
+      {
+        "id": 1264,
+        "consolidated_at": "2026-12-10T03:09:07Z",
+        "timestamp": "2026-12-10T03:09:07Z",
+        "start_time": "2026-12-10T03:07:07Z",
+        "end_time": "2026-12-10T03:09:07Z",
+        "scrapes_count": 10,
+        "indicators": {
+          "cpu_waste_ratio": 0.2828,
+          "mem_waste_ratio": 0.2543,
+          "cpu_projected_monthly_waste_usd": 17.514,
+          "memory_projected_monthly_waste_usd": 0.0044,
+          "projected_monthly_waste_usd": 17.5184
+        },
+        "inputs": {
+          "total_cpu_requested": 0.7,
+          "total_cpu_used": 0.5021,
+          "total_memory_requested_bytes": 5872025.6,
+          "total_memory_used_bytes": 4379033.6
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.0628,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.9372,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 27.3167,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 27.3231
+          },
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-periodic-spikes",
+            "container": "stress",
+            "cpu_requested_cores": 0.1,
+            "cpu_used_cores": 0.4644,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 838860.8,
+            "memory_used_bytes": 636108.8,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0,
+            "mem_waste_ratio": 0.2417,
+            "cpu_projected_monthly_waste_usd": 1.124,
+            "memory_projected_monthly_waste_usd": 0.0006,
+            "projected_monthly_waste_usd": 1.1246
+          }
+        ]
+      },
+      {
+        "id": 1263,
+        "consolidated_at": "2026-12-10T03:08:37Z",
+        "timestamp": "2026-12-10T03:08:37Z",
+        "start_time": "2026-12-10T03:06:37Z",
+        "end_time": "2026-12-10T03:08:37Z",
+        "scrapes_count": 7,
+        "indicators": {
+          "cpu_waste_ratio": 0.0825,
+          "mem_waste_ratio": 0.2527,
+          "cpu_projected_monthly_waste_usd": 13.7001,
+          "memory_projected_monthly_waste_usd": 0.0036,
+          "projected_monthly_waste_usd": 13.7037
+        },
+        "inputs": {
+          "total_cpu_requested": 0.5714,
+          "total_cpu_used": 0.5243,
+          "total_memory_requested_bytes": 4793490.2857,
+          "total_memory_used_bytes": 3582244.5714
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-boundary-45",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.0318,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6238208,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.9682,
+            "mem_waste_ratio": 0.2563,
+            "cpu_projected_monthly_waste_usd": 28.2203,
+            "memory_projected_monthly_waste_usd": 0.0064,
+            "projected_monthly_waste_usd": 28.2267
+          },
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-periodic-spikes",
+            "container": "stress",
+            "cpu_requested_cores": 0.1429,
+            "cpu_used_cores": 0.5107,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 1198372.5714,
+            "memory_used_bytes": 908726.8571,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0,
+            "mem_waste_ratio": 0.2417,
+            "cpu_projected_monthly_waste_usd": 1.6057,
+            "memory_projected_monthly_waste_usd": 0.0009,
+            "projected_monthly_waste_usd": 1.6066
+          }
+        ]
+      },
+      {
+        "id": 1262,
+        "consolidated_at": "2026-12-10T03:08:07Z",
+        "timestamp": "2026-12-10T03:08:07Z",
+        "start_time": "2026-12-10T03:06:07Z",
+        "end_time": "2026-12-10T03:08:07Z",
+        "scrapes_count": 4,
+        "indicators": {
+          "cpu_waste_ratio": 0,
+          "mem_waste_ratio": 0.2417,
+          "cpu_projected_monthly_waste_usd": 2.81,
+          "memory_projected_monthly_waste_usd": 0.0015,
+          "projected_monthly_waste_usd": 2.8115
+        },
+        "inputs": {
+          "total_cpu_requested": 0.25,
+          "total_cpu_used": 0.5596,
+          "total_memory_requested_bytes": 2097152,
+          "total_memory_used_bytes": 1590272
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-periodic-spikes",
+            "container": "stress",
+            "cpu_requested_cores": 0.25,
+            "cpu_used_cores": 0.5596,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 2097152,
+            "memory_used_bytes": 1590272,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0,
+            "mem_waste_ratio": 0.2417,
+            "cpu_projected_monthly_waste_usd": 2.81,
+            "memory_projected_monthly_waste_usd": 0.0015,
+            "projected_monthly_waste_usd": 2.8115
+          }
+        ]
+      },
+      {
+        "id": 1261,
+        "consolidated_at": "2026-12-10T03:07:37Z",
+        "timestamp": "2026-12-10T03:07:37Z",
+        "start_time": "2026-12-10T03:05:37Z",
+        "end_time": "2026-12-10T03:07:37Z",
+        "scrapes_count": 1,
+        "indicators": {
+          "cpu_waste_ratio": 0.3856,
+          "mem_waste_ratio": 0.2417,
+          "cpu_projected_monthly_waste_usd": 11.2398,
+          "memory_projected_monthly_waste_usd": 0.006,
+          "projected_monthly_waste_usd": 11.2458
+        },
+        "inputs": {
+          "total_cpu_requested": 1,
+          "total_cpu_used": 0.6144,
+          "total_memory_requested_bytes": 8388608,
+          "total_memory_used_bytes": 6361088
+        },
+        "items": [
+          {
+            "namespace": "finops-test",
+            "pod": "cpu-periodic-spikes",
+            "container": "stress",
+            "cpu_requested_cores": 1,
+            "cpu_used_cores": 0.6144,
+            "cpu_limit_cores": 1.5,
+            "memory_requested_bytes": 8388608,
+            "memory_used_bytes": 6361088,
+            "memory_limit_bytes": 67108864,
+            "cpu_waste_ratio": 0.3856,
+            "mem_waste_ratio": 0.2417,
+            "cpu_projected_monthly_waste_usd": 11.2398,
+            "memory_projected_monthly_waste_usd": 0.006,
+            "projected_monthly_waste_usd": 11.2458
+          }
+        ]
+      }
+    ],
+    "page": 1,
+    "pageSize": 1000,
+    "totalPages": 1,
+    "totalItems": 25,
+    "hasNext": false,
+    "hasPrevious": false
+  },
+  "consolidation_saved_timestamps": {
+    "1261": "2026-12-10T03:07:37.763401281Z",
+    "1262": "2026-12-10T03:08:07.757051602Z",
+    "1263": "2026-12-10T03:08:37.756709603Z",
+    "1264": "2026-12-10T03:09:07.759849003Z",
+    "1265": "2026-12-10T03:09:37.759443158Z",
+    "1266": "2026-12-10T03:10:07.759425118Z",
+    "1267": "2026-12-10T03:10:37.759424726Z",
+    "1268": "2026-12-10T03:11:07.759753678Z",
+    "1269": "2026-12-10T03:11:37.759636234Z",
+    "1270": "2026-12-10T03:12:07.758288583Z",
+    "1271": "2026-12-10T03:12:37.759602530Z",
+    "1272": "2026-12-10T03:13:07.759234087Z",
+    "1273": "2026-12-10T03:13:37.756582863Z",
+    "1274": "2026-12-10T03:14:07.758950397Z",
+    "1275": "2026-12-10T03:14:37.759359459Z",
+    "1276": "2026-12-10T03:15:07.759380812Z",
+    "1277": "2026-12-10T03:15:37.762102563Z",
+    "1278": "2026-12-10T03:16:07.759793355Z",
+    "1279": "2026-12-10T03:16:37.757285931Z",
+    "1280": "2026-12-10T03:17:07.759285043Z",
+    "1281": "2026-12-10T03:17:37.756675553Z",
+    "1282": "2026-12-10T03:18:07.758798133Z",
+    "1283": "2026-12-10T03:18:37.759606236Z",
+    "1284": "2026-12-10T03:19:07.758817299Z",
+    "1285": "2026-12-10T03:19:37.759587778Z"
+  },
+  "workload_details": {
+    "namespace": "finops-test",
+    "pod": "cpu-boundary-45",
+    "container": "stress",
+    "current": {
+      "cpu_requested_cores": 1,
+      "cpu_used_cores": 0.5499124203876566,
+      "cpu_limit_cores": 1.5,
+      "cpu_waste_ratio": 0.4501,
+      "memory_requested_bytes": 8388608,
+      "memory_used_bytes": 6238208,
+      "memory_limit_bytes": 67108864,
+      "mem_waste_ratio": 0.2563,
+      "cpu_projected_monthly_waste_usd": 13.1181,
+      "memory_projected_monthly_waste_usd": 0.0064,
+      "projected_monthly_waste_usd": 13.1245,
+      "timestamp": "2026-12-10T03:20:07Z"
+    },
+    "historical": {
+      "last_10_consolidations_count": 23,
+      "avg_cpu_requested_cores": 1,
+      "avg_cpu_used_cores": 0.4024826086956522,
+      "avg_cpu_waste_ratio": 0.5975173913043479,
+      "avg_memory_requested_bytes": 8388608,
+      "avg_memory_used_bytes": 6238208,
+      "avg_mem_waste_ratio": 0.25629999999999986,
+      "avg_projected_monthly_waste_usd": 17.42139130434783,
+      "avg_cpu_projected_monthly_waste_usd": 17.41499130434783,
+      "avg_memory_projected_monthly_waste_usd": 0.0064,
+      "points": [
+        {
+          "consolidation_id": 1285,
+          "timestamp": "2026-12-10T03:19:37Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.5499,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.4501,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1181,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.1245
+        },
+        {
+          "consolidation_id": 1284,
+          "timestamp": "2026-12-10T03:19:07Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.55,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.45,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1168,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.1232
+        },
+        {
+          "consolidation_id": 1283,
+          "timestamp": "2026-12-10T03:18:37Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.5499,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.4501,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1182,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.1246
+        },
+        {
+          "consolidation_id": 1282,
+          "timestamp": "2026-12-10T03:18:07Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.5499,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.4501,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1176,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.124
+        },
+        {
+          "consolidation_id": 1281,
+          "timestamp": "2026-12-10T03:17:37Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.5499,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.4501,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1175,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.1239
+        },
+        {
+          "consolidation_id": 1280,
+          "timestamp": "2026-12-10T03:17:07Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.5499,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.4501,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1187,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.1251
+        },
+        {
+          "consolidation_id": 1279,
+          "timestamp": "2026-12-10T03:16:37Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.5499,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.4501,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1187,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.1251
+        },
+        {
+          "consolidation_id": 1278,
+          "timestamp": "2026-12-10T03:16:07Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.5499,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.4501,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1172,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.1236
+        },
+        {
+          "consolidation_id": 1277,
+          "timestamp": "2026-12-10T03:15:37Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.55,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.45,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1169,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.1233
+        },
+        {
+          "consolidation_id": 1276,
+          "timestamp": "2026-12-10T03:15:07Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.55,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.45,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.1148,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.1212
+        },
+        {
+          "consolidation_id": 1275,
+          "timestamp": "2026-12-10T03:14:37Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.5458,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.4542,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.2378,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.2442
+        },
+        {
+          "consolidation_id": 1274,
+          "timestamp": "2026-12-10T03:14:07Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.528,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.472,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 13.7584,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 13.7648
+        },
+        {
+          "consolidation_id": 1273,
+          "timestamp": "2026-12-10T03:13:37Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.4964,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.5036,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 14.6784,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 14.6848
+        },
+        {
+          "consolidation_id": 1272,
+          "timestamp": "2026-12-10T03:13:07Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.451,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.549,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 15.9998,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 16.0062
+        },
+        {
+          "consolidation_id": 1271,
+          "timestamp": "2026-12-10T03:12:37Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.3962,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.6038,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 17.5973,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 17.6037
+        },
+        {
+          "consolidation_id": 1270,
+          "timestamp": "2026-12-10T03:12:07Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.3412,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.6588,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 19.1997,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 19.2061
+        },
+        {
+          "consolidation_id": 1269,
+          "timestamp": "2026-12-10T03:11:37Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.2863,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.7137,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 20.8023,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 20.8087
+        },
+        {
+          "consolidation_id": 1268,
+          "timestamp": "2026-12-10T03:11:07Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.2312,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.7688,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 22.406,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 22.4124
+        },
+        {
+          "consolidation_id": 1267,
+          "timestamp": "2026-12-10T03:10:37Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.1762,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.8238,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 24.0088,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 24.0152
+        },
+        {
+          "consolidation_id": 1266,
+          "timestamp": "2026-12-10T03:10:07Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.1195,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.8805,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 25.663,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 25.6694
+        },
+        {
+          "consolidation_id": 1265,
+          "timestamp": "2026-12-10T03:09:37Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.0914,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.9086,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 26.4818,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 26.4882
+        },
+        {
+          "consolidation_id": 1264,
+          "timestamp": "2026-12-10T03:09:07Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.0628,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.9372,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 27.3167,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 27.3231
+        },
+        {
+          "consolidation_id": 1263,
+          "timestamp": "2026-12-10T03:08:37Z",
+          "cpu_requested_cores": 1,
+          "cpu_used_cores": 0.0318,
+          "cpu_limit_cores": 1.5,
+          "cpu_waste_ratio": 0.9682,
+          "memory_requested_bytes": 8388608,
+          "memory_used_bytes": 6238208,
+          "memory_limit_bytes": 67108864,
+          "mem_waste_ratio": 0.2563,
+          "cpu_projected_monthly_waste_usd": 28.2203,
+          "memory_projected_monthly_waste_usd": 0.0064,
+          "projected_monthly_waste_usd": 28.2267
+        }
+      ]
+    }
+  },
+  "notifications_before": {
+    "cpu_waste_ratio|global|||": 19.0,
+    "mem_waste_ratio|global|||": 2.0,
+    "cpu_waste_ratio|workload|finops-test|cpu-boundary-49|stress": 4.0,
+    "cpu_waste_ratio|workload|finops-test|cpu-boundary-50|stress": 2.0,
+    "cpu_waste_ratio|workload|finops-test|cpu-boundary-51|stress": 3.0,
+    "cpu_waste_ratio|workload|finops-test|cpu-boundary-55|stress": 3.0,
+    "cpu_waste_ratio|workload|finops-test|cpu-high-low-alternating|stress": 6.0,
+    "cpu_waste_ratio|workload|finops-test|cpu-periodic-spikes|stress": 5.0,
+    "cpu_waste_ratio|workload|finops-test|cpu-positive|stress": 2.0,
+    "cpu_waste_ratio|workload|finops-test|cpu-threshold-oscillation|stress": 4.0,
+    "mem_waste_ratio|workload|finops-test|memory-positive|stress": 2.0
+  },
+  "notifications_after": {
+    "cpu_waste_ratio|global|||": 19.0,
+    "mem_waste_ratio|global|||": 2.0,
+    "cpu_waste_ratio|workload|finops-test|cpu-boundary-49|stress": 4.0,
+    "cpu_waste_ratio|workload|finops-test|cpu-boundary-50|stress": 2.0,
+    "cpu_waste_ratio|workload|finops-test|cpu-boundary-51|stress": 3.0,
+    "cpu_waste_ratio|workload|finops-test|cpu-boundary-55|stress": 3.0,
+    "cpu_waste_ratio|workload|finops-test|cpu-high-low-alternating|stress": 6.0,
+    "cpu_waste_ratio|workload|finops-test|cpu-periodic-spikes|stress": 5.0,
+    "cpu_waste_ratio|workload|finops-test|cpu-positive|stress": 2.0,
+    "cpu_waste_ratio|workload|finops-test|cpu-threshold-oscillation|stress": 4.0,
+    "mem_waste_ratio|workload|finops-test|memory-positive|stress": 2.0
+  },
+  "raw_prometheus_series": {
+    "cpu_request": [
+      {
+        "metric": {
+          "__name__": "kube_pod_container_resource_requests",
+          "container": "stress",
+          "endpoint": "http",
+          "instance": "10.244.0.9:8080",
+          "job": "kube-state-metrics",
+          "namespace": "finops-test",
+          "node": "mba-finops",
+          "pod": "cpu-boundary-45",
+          "resource": "cpu",
+          "service": "monitoring-kube-state-metrics",
+          "uid": "e8be67b5-59c5-4380-89ee-735a55e051f7",
+          "unit": "core"
+        },
+        "values": [
+          [
+            1796872086.993,
+            "1"
+          ],
+          [
+            1796872096.993,
+            "1"
+          ],
+          [
+            1796872106.993,
+            "1"
+          ],
+          [
+            1796872116.993,
+            "1"
+          ],
+          [
+            1796872126.993,
+            "1"
+          ],
+          [
+            1796872136.993,
+            "1"
+          ],
+          [
+            1796872146.993,
+            "1"
+          ],
+          [
+            1796872156.993,
+            "1"
+          ],
+          [
+            1796872166.993,
+            "1"
+          ],
+          [
+            1796872176.993,
+            "1"
+          ],
+          [
+            1796872186.993,
+            "1"
+          ],
+          [
+            1796872196.993,
+            "1"
+          ],
+          [
+            1796872206.993,
+            "1"
+          ],
+          [
+            1796872216.993,
+            "1"
+          ],
+          [
+            1796872226.993,
+            "1"
+          ],
+          [
+            1796872236.993,
+            "1"
+          ],
+          [
+            1796872246.993,
+            "1"
+          ],
+          [
+            1796872256.993,
+            "1"
+          ],
+          [
+            1796872266.993,
+            "1"
+          ],
+          [
+            1796872276.993,
+            "1"
+          ],
+          [
+            1796872286.993,
+            "1"
+          ],
+          [
+            1796872296.993,
+            "1"
+          ],
+          [
+            1796872306.993,
+            "1"
+          ],
+          [
+            1796872316.993,
+            "1"
+          ],
+          [
+            1796872326.993,
+            "1"
+          ],
+          [
+            1796872336.993,
+            "1"
+          ],
+          [
+            1796872346.993,
+            "1"
+          ],
+          [
+            1796872356.993,
+            "1"
+          ],
+          [
+            1796872366.993,
+            "1"
+          ],
+          [
+            1796872376.993,
+            "1"
+          ],
+          [
+            1796872386.993,
+            "1"
+          ],
+          [
+            1796872396.993,
+            "1"
+          ],
+          [
+            1796872406.993,
+            "1"
+          ],
+          [
+            1796872416.993,
+            "1"
+          ],
+          [
+            1796872426.993,
+            "1"
+          ],
+          [
+            1796872436.993,
+            "1"
+          ],
+          [
+            1796872446.993,
+            "1"
+          ],
+          [
+            1796872456.993,
+            "1"
+          ],
+          [
+            1796872466.993,
+            "1"
+          ],
+          [
+            1796872476.993,
+            "1"
+          ],
+          [
+            1796872486.993,
+            "1"
+          ],
+          [
+            1796872496.993,
+            "1"
+          ],
+          [
+            1796872506.993,
+            "1"
+          ],
+          [
+            1796872516.993,
+            "1"
+          ],
+          [
+            1796872526.993,
+            "1"
+          ],
+          [
+            1796872536.993,
+            "1"
+          ],
+          [
+            1796872546.993,
+            "1"
+          ],
+          [
+            1796872556.993,
+            "1"
+          ],
+          [
+            1796872566.993,
+            "1"
+          ],
+          [
+            1796872576.993,
+            "1"
+          ],
+          [
+            1796872586.993,
+            "1"
+          ],
+          [
+            1796872596.993,
+            "1"
+          ],
+          [
+            1796872606.993,
+            "1"
+          ],
+          [
+            1796872616.993,
+            "1"
+          ],
+          [
+            1796872626.993,
+            "1"
+          ],
+          [
+            1796872636.993,
+            "1"
+          ],
+          [
+            1796872646.993,
+            "1"
+          ],
+          [
+            1796872656.993,
+            "1"
+          ],
+          [
+            1796872666.993,
+            "1"
+          ],
+          [
+            1796872676.993,
+            "1"
+          ],
+          [
+            1796872686.993,
+            "1"
+          ],
+          [
+            1796872696.993,
+            "1"
+          ],
+          [
+            1796872706.993,
+            "1"
+          ],
+          [
+            1796872716.993,
+            "1"
+          ],
+          [
+            1796872726.993,
+            "1"
+          ],
+          [
+            1796872736.993,
+            "1"
+          ],
+          [
+            1796872746.993,
+            "1"
+          ],
+          [
+            1796872756.993,
+            "1"
+          ],
+          [
+            1796872766.993,
+            "1"
+          ],
+          [
+            1796872776.993,
+            "1"
+          ],
+          [
+            1796872786.993,
+            "1"
+          ],
+          [
+            1796872796.993,
+            "1"
+          ],
+          [
+            1796872806.993,
+            "1"
+          ]
+        ]
+      }
+    ],
+    "mem_request": [
+      {
+        "metric": {
+          "__name__": "kube_pod_container_resource_requests",
+          "container": "stress",
+          "endpoint": "http",
+          "instance": "10.244.0.9:8080",
+          "job": "kube-state-metrics",
+          "namespace": "finops-test",
+          "node": "mba-finops",
+          "pod": "cpu-boundary-45",
+          "resource": "memory",
+          "service": "monitoring-kube-state-metrics",
+          "uid": "e8be67b5-59c5-4380-89ee-735a55e051f7",
+          "unit": "byte"
+        },
+        "values": [
+          [
+            1796872086.993,
+            "8388608"
+          ],
+          [
+            1796872096.993,
+            "8388608"
+          ],
+          [
+            1796872106.993,
+            "8388608"
+          ],
+          [
+            1796872116.993,
+            "8388608"
+          ],
+          [
+            1796872126.993,
+            "8388608"
+          ],
+          [
+            1796872136.993,
+            "8388608"
+          ],
+          [
+            1796872146.993,
+            "8388608"
+          ],
+          [
+            1796872156.993,
+            "8388608"
+          ],
+          [
+            1796872166.993,
+            "8388608"
+          ],
+          [
+            1796872176.993,
+            "8388608"
+          ],
+          [
+            1796872186.993,
+            "8388608"
+          ],
+          [
+            1796872196.993,
+            "8388608"
+          ],
+          [
+            1796872206.993,
+            "8388608"
+          ],
+          [
+            1796872216.993,
+            "8388608"
+          ],
+          [
+            1796872226.993,
+            "8388608"
+          ],
+          [
+            1796872236.993,
+            "8388608"
+          ],
+          [
+            1796872246.993,
+            "8388608"
+          ],
+          [
+            1796872256.993,
+            "8388608"
+          ],
+          [
+            1796872266.993,
+            "8388608"
+          ],
+          [
+            1796872276.993,
+            "8388608"
+          ],
+          [
+            1796872286.993,
+            "8388608"
+          ],
+          [
+            1796872296.993,
+            "8388608"
+          ],
+          [
+            1796872306.993,
+            "8388608"
+          ],
+          [
+            1796872316.993,
+            "8388608"
+          ],
+          [
+            1796872326.993,
+            "8388608"
+          ],
+          [
+            1796872336.993,
+            "8388608"
+          ],
+          [
+            1796872346.993,
+            "8388608"
+          ],
+          [
+            1796872356.993,
+            "8388608"
+          ],
+          [
+            1796872366.993,
+            "8388608"
+          ],
+          [
+            1796872376.993,
+            "8388608"
+          ],
+          [
+            1796872386.993,
+            "8388608"
+          ],
+          [
+            1796872396.993,
+            "8388608"
+          ],
+          [
+            1796872406.993,
+            "8388608"
+          ],
+          [
+            1796872416.993,
+            "8388608"
+          ],
+          [
+            1796872426.993,
+            "8388608"
+          ],
+          [
+            1796872436.993,
+            "8388608"
+          ],
+          [
+            1796872446.993,
+            "8388608"
+          ],
+          [
+            1796872456.993,
+            "8388608"
+          ],
+          [
+            1796872466.993,
+            "8388608"
+          ],
+          [
+            1796872476.993,
+            "8388608"
+          ],
+          [
+            1796872486.993,
+            "8388608"
+          ],
+          [
+            1796872496.993,
+            "8388608"
+          ],
+          [
+            1796872506.993,
+            "8388608"
+          ],
+          [
+            1796872516.993,
+            "8388608"
+          ],
+          [
+            1796872526.993,
+            "8388608"
+          ],
+          [
+            1796872536.993,
+            "8388608"
+          ],
+          [
+            1796872546.993,
+            "8388608"
+          ],
+          [
+            1796872556.993,
+            "8388608"
+          ],
+          [
+            1796872566.993,
+            "8388608"
+          ],
+          [
+            1796872576.993,
+            "8388608"
+          ],
+          [
+            1796872586.993,
+            "8388608"
+          ],
+          [
+            1796872596.993,
+            "8388608"
+          ],
+          [
+            1796872606.993,
+            "8388608"
+          ],
+          [
+            1796872616.993,
+            "8388608"
+          ],
+          [
+            1796872626.993,
+            "8388608"
+          ],
+          [
+            1796872636.993,
+            "8388608"
+          ],
+          [
+            1796872646.993,
+            "8388608"
+          ],
+          [
+            1796872656.993,
+            "8388608"
+          ],
+          [
+            1796872666.993,
+            "8388608"
+          ],
+          [
+            1796872676.993,
+            "8388608"
+          ],
+          [
+            1796872686.993,
+            "8388608"
+          ],
+          [
+            1796872696.993,
+            "8388608"
+          ],
+          [
+            1796872706.993,
+            "8388608"
+          ],
+          [
+            1796872716.993,
+            "8388608"
+          ],
+          [
+            1796872726.993,
+            "8388608"
+          ],
+          [
+            1796872736.993,
+            "8388608"
+          ],
+          [
+            1796872746.993,
+            "8388608"
+          ],
+          [
+            1796872756.993,
+            "8388608"
+          ],
+          [
+            1796872766.993,
+            "8388608"
+          ],
+          [
+            1796872776.993,
+            "8388608"
+          ],
+          [
+            1796872786.993,
+            "8388608"
+          ],
+          [
+            1796872796.993,
+            "8388608"
+          ],
+          [
+            1796872806.993,
+            "8388608"
+          ]
+        ]
+      }
+    ],
+    "cpu_used": [
+      {
+        "metric": {
+          "container": "stress",
+          "endpoint": "https-metrics",
+          "instance": "192.168.49.2:10250",
+          "job": "kubelet",
+          "metrics_path": "/metrics/resource",
+          "namespace": "finops-test",
+          "node": "mba-finops",
+          "pod": "cpu-boundary-45",
+          "service": "monitoring-kube-prometheus-kubelet"
+        },
+        "values": [
+          [
+            1796872096.993,
+            "0.03700727569209746"
+          ],
+          [
+            1796872106.993,
+            "0.05548289890266459"
+          ],
+          [
+            1796872116.993,
+            "0.07394777363668689"
+          ],
+          [
+            1796872126.993,
+            "0.09238696701051718"
+          ],
+          [
+            1796872136.993,
+            "0.1107598738293901"
+          ],
+          [
+            1796872146.993,
+            "0.12894653949809437"
+          ],
+          [
+            1796872156.993,
+            "0.1473792217955971"
+          ],
+          [
+            1796872166.993,
+            "0.165551361520212"
+          ],
+          [
+            1796872176.993,
+            "0.18388477092357608"
+          ],
+          [
+            1796872186.993,
+            "0.2024282794885333"
+          ],
+          [
+            1796872196.993,
+            "0.22080489227105096"
+          ],
+          [
+            1796872206.993,
+            "0.23900255584198624"
+          ],
+          [
+            1796872216.993,
+            "0.25728269504705203"
+          ],
+          [
+            1796872226.993,
+            "0.27585488077568493"
+          ],
+          [
+            1796872236.993,
+            "0.2939038118205455"
+          ],
+          [
+            1796872246.993,
+            "0.31254599348296025"
+          ],
+          [
+            1796872256.993,
+            "0.3305602648782745"
+          ],
+          [
+            1796872266.993,
+            "0.34902482900672976"
+          ],
+          [
+            1796872276.993,
+            "0.3673296229286975"
+          ],
+          [
+            1796872286.993,
+            "0.38580098496334964"
+          ],
+          [
+            1796872296.993,
+            "0.40392991133163175"
+          ],
+          [
+            1796872306.993,
+            "0.42245052409942774"
+          ],
+          [
+            1796872316.993,
+            "0.4405649051519684"
+          ],
+          [
+            1796872326.993,
+            "0.45898157551266655"
+          ],
+          [
+            1796872336.993,
+            "0.4772219186522371"
+          ],
+          [
+            1796872346.993,
+            "0.4956869388131455"
+          ],
+          [
+            1796872356.993,
+            "0.5139761315928019"
+          ],
+          [
+            1796872366.993,
+            "0.5325147575903842"
+          ],
+          [
+            1796872376.993,
+            "0.5496698126219819"
+          ],
+          [
+            1796872386.993,
+            "0.5500766591493735"
+          ],
+          [
+            1796872396.993,
+            "0.5502438137077753"
+          ],
+          [
+            1796872406.993,
+            "0.5500704931034484"
+          ],
+          [
+            1796872416.993,
+            "0.550133279310345"
+          ],
+          [
+            1796872426.993,
+            "0.5498140372897838"
+          ],
+          [
+            1796872436.993,
+            "0.5499565896551724"
+          ],
+          [
+            1796872446.993,
+            "0.5498775655172414"
+          ],
+          [
+            1796872456.993,
+            "0.5502418456615369"
+          ],
+          [
+            1796872466.993,
+            "0.5502910576170428"
+          ],
+          [
+            1796872476.993,
+            "0.5497514948172773"
+          ],
+          [
+            1796872486.993,
+            "0.549687278231994"
+          ],
+          [
+            1796872496.993,
+            "0.5501416241379311"
+          ],
+          [
+            1796872506.993,
+            "0.5498902628257736"
+          ],
+          [
+            1796872516.993,
+            "0.5497184748912927"
+          ],
+          [
+            1796872526.993,
+            "0.5499335659754071"
+          ],
+          [
+            1796872536.993,
+            "0.5498043985751873"
+          ],
+          [
+            1796872546.993,
+            "0.5499627794386915"
+          ],
+          [
+            1796872556.993,
+            "0.549994103448276"
+          ],
+          [
+            1796872566.993,
+            "0.5498543887174359"
+          ],
+          [
+            1796872576.993,
+            "0.5497971310344828"
+          ],
+          [
+            1796872586.993,
+            "0.5501378448275862"
+          ],
+          [
+            1796872596.993,
+            "0.5496978482758622"
+          ],
+          [
+            1796872606.993,
+            "0.5500718455708162"
+          ],
+          [
+            1796872616.993,
+            "0.5498363764262882"
+          ],
+          [
+            1796872626.993,
+            "0.5502131349912415"
+          ],
+          [
+            1796872636.993,
+            "0.5499331613775313"
+          ],
+          [
+            1796872646.993,
+            "0.5498637724137933"
+          ],
+          [
+            1796872656.993,
+            "0.5498560901514133"
+          ],
+          [
+            1796872666.993,
+            "0.54993978537635"
+          ],
+          [
+            1796872676.993,
+            "0.5499465275862069"
+          ],
+          [
+            1796872686.993,
+            "0.5498273557677388"
+          ],
+          [
+            1796872696.993,
+            "0.5498110323377081"
+          ],
+          [
+            1796872706.993,
+            "0.5498974524313626"
+          ],
+          [
+            1796872716.993,
+            "0.5498795237224956"
+          ],
+          [
+            1796872726.993,
+            "0.550076127323699"
+          ],
+          [
+            1796872736.993,
+            "0.5502308801064831"
+          ],
+          [
+            1796872746.993,
+            "0.5497250015517348"
+          ],
+          [
+            1796872756.993,
+            "0.5497303457574285"
+          ],
+          [
+            1796872766.993,
+            "0.5500212898754124"
+          ],
+          [
+            1796872776.993,
+            "0.5500646273633539"
+          ],
+          [
+            1796872786.993,
+            "0.5496925893870064"
+          ],
+          [
+            1796872796.993,
+            "0.5501018234357006"
+          ],
+          [
+            1796872806.993,
+            "0.5499124203876566"
+          ]
+        ]
+      }
+    ],
+    "mem_used": [
+      {
+        "metric": {
+          "__name__": "container_memory_working_set_bytes",
+          "container": "stress",
+          "endpoint": "https-metrics",
+          "instance": "192.168.49.2:10250",
+          "job": "kubelet",
+          "metrics_path": "/metrics/resource",
+          "namespace": "finops-test",
+          "node": "mba-finops",
+          "pod": "cpu-boundary-45",
+          "service": "monitoring-kube-prometheus-kubelet"
+        },
+        "values": [
+          [
+            1796872086.993,
+            "6238208"
+          ],
+          [
+            1796872096.993,
+            "6238208"
+          ],
+          [
+            1796872106.993,
+            "6238208"
+          ],
+          [
+            1796872116.993,
+            "6238208"
+          ],
+          [
+            1796872126.993,
+            "6238208"
+          ],
+          [
+            1796872136.993,
+            "6238208"
+          ],
+          [
+            1796872146.993,
+            "6238208"
+          ],
+          [
+            1796872156.993,
+            "6238208"
+          ],
+          [
+            1796872166.993,
+            "6238208"
+          ],
+          [
+            1796872176.993,
+            "6238208"
+          ],
+          [
+            1796872186.993,
+            "6238208"
+          ],
+          [
+            1796872196.993,
+            "6238208"
+          ],
+          [
+            1796872206.993,
+            "6238208"
+          ],
+          [
+            1796872216.993,
+            "6238208"
+          ],
+          [
+            1796872226.993,
+            "6238208"
+          ],
+          [
+            1796872236.993,
+            "6238208"
+          ],
+          [
+            1796872246.993,
+            "6238208"
+          ],
+          [
+            1796872256.993,
+            "6238208"
+          ],
+          [
+            1796872266.993,
+            "6238208"
+          ],
+          [
+            1796872276.993,
+            "6238208"
+          ],
+          [
+            1796872286.993,
+            "6238208"
+          ],
+          [
+            1796872296.993,
+            "6238208"
+          ],
+          [
+            1796872306.993,
+            "6238208"
+          ],
+          [
+            1796872316.993,
+            "6238208"
+          ],
+          [
+            1796872326.993,
+            "6238208"
+          ],
+          [
+            1796872336.993,
+            "6238208"
+          ],
+          [
+            1796872346.993,
+            "6238208"
+          ],
+          [
+            1796872356.993,
+            "6238208"
+          ],
+          [
+            1796872366.993,
+            "6238208"
+          ],
+          [
+            1796872376.993,
+            "6238208"
+          ],
+          [
+            1796872386.993,
+            "6238208"
+          ],
+          [
+            1796872396.993,
+            "6238208"
+          ],
+          [
+            1796872406.993,
+            "6238208"
+          ],
+          [
+            1796872416.993,
+            "6238208"
+          ],
+          [
+            1796872426.993,
+            "6238208"
+          ],
+          [
+            1796872436.993,
+            "6238208"
+          ],
+          [
+            1796872446.993,
+            "6238208"
+          ],
+          [
+            1796872456.993,
+            "6238208"
+          ],
+          [
+            1796872466.993,
+            "6238208"
+          ],
+          [
+            1796872476.993,
+            "6238208"
+          ],
+          [
+            1796872486.993,
+            "6238208"
+          ],
+          [
+            1796872496.993,
+            "6238208"
+          ],
+          [
+            1796872506.993,
+            "6238208"
+          ],
+          [
+            1796872516.993,
+            "6238208"
+          ],
+          [
+            1796872526.993,
+            "6238208"
+          ],
+          [
+            1796872536.993,
+            "6238208"
+          ],
+          [
+            1796872546.993,
+            "6238208"
+          ],
+          [
+            1796872556.993,
+            "6238208"
+          ],
+          [
+            1796872566.993,
+            "6238208"
+          ],
+          [
+            1796872576.993,
+            "6238208"
+          ],
+          [
+            1796872586.993,
+            "6238208"
+          ],
+          [
+            1796872596.993,
+            "6238208"
+          ],
+          [
+            1796872606.993,
+            "6238208"
+          ],
+          [
+            1796872616.993,
+            "6238208"
+          ],
+          [
+            1796872626.993,
+            "6238208"
+          ],
+          [
+            1796872636.993,
+            "6238208"
+          ],
+          [
+            1796872646.993,
+            "6238208"
+          ],
+          [
+            1796872656.993,
+            "6238208"
+          ],
+          [
+            1796872666.993,
+            "6238208"
+          ],
+          [
+            1796872676.993,
+            "6238208"
+          ],
+          [
+            1796872686.993,
+            "6238208"
+          ],
+          [
+            1796872696.993,
+            "6238208"
+          ],
+          [
+            1796872706.993,
+            "6238208"
+          ],
+          [
+            1796872716.993,
+            "6238208"
+          ],
+          [
+            1796872726.993,
+            "6238208"
+          ],
+          [
+            1796872736.993,
+            "6238208"
+          ],
+          [
+            1796872746.993,
+            "6238208"
+          ],
+          [
+            1796872756.993,
+            "6238208"
+          ],
+          [
+            1796872766.993,
+            "6238208"
+          ],
+          [
+            1796872776.993,
+            "6238208"
+          ],
+          [
+            1796872786.993,
+            "6238208"
+          ],
+          [
+            1796872796.993,
+            "6238208"
+          ],
+          [
+            1796872806.993,
+            "6238208"
+          ]
+        ]
+      }
+    ]
+  }
+}
