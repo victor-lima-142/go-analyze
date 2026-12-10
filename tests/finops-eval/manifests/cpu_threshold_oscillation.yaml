@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cpu-threshold-oscillation
+  namespace: finops-test
+  labels: {finops-test: "true", finops-role: negative}
+spec:
+  restartPolicy: Never
+  volumes:
+    - name: tools
+      emptyDir: {}
+  initContainers:
+    - name: install-shell
+      image: busybox:1.37.0-uclibc@sha256:7aa3d3c53cc1ed823c6a5967ebaac87700a5b0766af45ff599dbca3506c8b072
+      command: ["/bin/busybox", "cp", "/bin/busybox", "/tools/busybox"]
+      volumeMounts:
+        - name: tools
+          mountPath: /tools
+  containers:
+    - name: stress
+      image: alexeiled/stress-ng@sha256:91f1313a67e3c8c23f3c75855019d01c4a43e2f872b099f720047f03309d8ad4
+      volumeMounts:
+        - name: tools
+          mountPath: /tools
+          readOnly: true
+      command: ["/tools/busybox", "sh", "-ec"]
+      args:
+        - |
+          while true; do
+            /stress-ng --cpu 1 --cpu-load 45 --timeout 60s
+            /stress-ng --cpu 1 --cpu-load 55 --timeout 60s
+          done
+      resources:
+        requests: {cpu: "1000m", memory: "8Mi"}
+        limits: {cpu: "1500m", memory: "64Mi"}
