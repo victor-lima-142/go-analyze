@@ -18,7 +18,11 @@ ROOT = Path(__file__).resolve().parent.parent
 def load_config(path: str = None) -> dict:
     cfg_path = Path(path) if path else (ROOT / "experiment.yaml")
     with open(cfg_path) as f:
-        return yaml.safe_load(f)
+        cfg = yaml.safe_load(f)
+    analyzer_port = os.environ.get("FINOPS_ANALYZER_PORT")
+    if analyzer_port:
+        cfg["experiment"]["analyzer_base_url"] = f"http://localhost:{int(analyzer_port)}"
+    return cfg
 
 
 def http_get_json(url: str, timeout: int = 30) -> dict:

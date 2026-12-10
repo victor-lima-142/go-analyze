@@ -24,8 +24,10 @@ prometheus:
 kubelet:
   enabled: true
   serviceMonitor:
-    cAdvisor: true
-    cAdvisorInterval: 10s
+    cAdvisor: false
+    resource: true
+    resourcePath: /metrics/resource
+    resourceInterval: 10s
 kube-state-metrics:
   prometheus:
     monitor:

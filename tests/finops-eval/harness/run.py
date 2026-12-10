@@ -1,27 +1,34 @@
-#!/usr/bin/env python3
-"""Reproducible, resumable four-scenario Kubernetes experiment runner."""
+"""Reproducible, resumable Kubernetes experiment runner."""
 import argparse
 import csv
 import json
+import math
 import os
 import platform
 import random
+import re
 import subprocess
 import time
 from datetime import datetime, timezone
+from pathlib import Path
 
 from . import collect, config, deploy, reset, stats
 
 ROOT = config.ROOT
 RESULTS = ROOT / "results"
-EVIDENCE = RESULTS / "evidence"
 PER_RUN_FIELDS = [
-    "scenario", "label", "indicator", "run", "status", "classification", "notified",
+    "scenario", "label", "planned_label", "group", "expected_behavior", "indicator",
+    "run", "status", "classification", "notified", "ground_truth_label", "gt_max_sustained_seconds",
+    "ratio_matches_plan", "cost_positive_check", "sum_ok",
     "cross_notification", "indicator_value", "cpu_cost_usd", "memory_cost_usd", "total_cost_usd",
-    "detected_at", "detection_latency_seconds", "scrapes_count", "consolidations_count",
+    "measurement_start_utc", "measurement_end_utc", "detected_at",
+    "observed_sustained_at_detection", "observed_sustained_final",
+    "detection_latency_seconds", "scrapes_count", "consolidations_count",
     "audited_scrapes_count", "skipped_scrapes_count", "audit_reported_usd", "audit_recalculated_usd",
     "error_percent", "within_tolerance", "started_at", "timestamp", "error",
 ]
+TIMESERIES_FIELDS = ["timestamp", "cpu_request", "cpu_used", "cpu_w_raw",
+                     "mem_request", "mem_used", "mem_w_raw"]
 SUMMARY_FIELDS = ["scenario", "label", "runs", "valid_runs", "invalid_runs", "error_runs",
                   "TP", "FN", "FP", "TN", "detection_rate", "false_positive_rate",
                   "rate_wilson95_low", "rate_wilson95_high"]
@@ -34,16 +41,25 @@ def log(message):
 def validate(cfg):
     exp = cfg["experiment"]
     minimum = exp["window_seconds"] + exp["sustained_duration_seconds"] + exp["margin_seconds"]
-    if exp["maturation_seconds"] <= minimum:
-        raise ValueError(f"maturation_seconds must be greater than window+sustained+margin ({minimum})")
     if exp["sustained_duration_seconds"] != 300:
         raise ValueError("sustained_duration_seconds must be 300 for this campaign")
     if not cfg.get("scenarios"):
         raise ValueError("at least one scenario is required")
+    for scenario in cfg["scenarios"]:
+        if scenario.get("maturation_seconds", exp["maturation_seconds"]) <= minimum:
+            raise ValueError(f"maturation_seconds must be greater than window+sustained+margin ({minimum})")
+        if scenario.get("repetitions", exp.get("repetitions", 1)) < 1:
+            raise ValueError("repetitions must be positive")
+
+
+def planned_label(scenario):
+    return scenario.get("planned_label") or scenario["label"]
 
 
 def randomized_schedule(scenarios, repetitions, seed):
-    schedule = [(scenario, run) for run in range(1, repetitions + 1) for scenario in scenarios]
+    counts = [scenario.get("repetitions", repetitions) for scenario in scenarios]
+    schedule = [(scenario, run) for run in range(1, max(counts, default=0) + 1)
+                for scenario, count in zip(scenarios, counts) if run <= count]
     random.Random(seed).shuffle(schedule)
     return schedule
 
@@ -51,7 +67,6 @@ def randomized_schedule(scenarios, repetitions, seed):
 def notification_snapshot(metrics_url, metric):
     text = config.http_get_text(metrics_url)
     result = {}
-    import re
     for line in text.splitlines():
         if not line.startswith(metric + "{"):
             continue
@@ -75,7 +90,50 @@ def wait_for_series(exp, scenario, timeout=180):
     raise TimeoutError(f"Prometheus series not available after {timeout}s: {scenario['pod']}")
 
 
-def run_one(exp, scenario, run_idx, token):
+def collect_raw_series(exp, scenario, start, end):
+    selector = (f'namespace="{exp["namespace"]}",pod="{scenario["pod"]}",'
+                f'container="{scenario["container"]}"')
+    queries = {
+        "cpu_request": f'kube_pod_container_resource_requests{{{selector},resource="cpu"}}',
+        "mem_request": f'kube_pod_container_resource_requests{{{selector},resource="memory"}}',
+        "cpu_used": f'rate(container_cpu_usage_seconds_total{{{selector}}}[5m])',
+        "mem_used": f'container_memory_working_set_bytes{{{selector}}}',
+    }
+    return {key: collect.prometheus_query_range(exp["prometheus_base_url"], query, start, end)
+            for key, query in queries.items()}
+
+
+def align_raw_series(raw_series):
+    aligned = {}
+    for column, series in raw_series.items():
+        for stream in series:
+            for timestamp, sample in stream.get("values", []):
+                value = float(sample)
+                if not math.isfinite(value):
+                    continue
+                row = aligned.setdefault(float(timestamp), {})
+                if column in row and row[column] != value:
+                    raise ValueError(f"Conflicting Prometheus samples for {column} at {timestamp}")
+                row[column] = value
+    for timestamp, row in sorted(aligned.items()):
+        row["timestamp"] = datetime.fromtimestamp(timestamp, timezone.utc).isoformat()
+        for resource in ("cpu", "mem"):
+            request = row.get(f"{resource}_request")
+            used = row.get(f"{resource}_used")
+            if request is not None and used is not None:
+                row[f"{resource}_w_raw"] = stats.compute_waste_ratio(request, used)
+        yield row
+
+
+def operational_status(item, consolidations_count, audit, details, target_samples):
+    valid = (item is not None and consolidations_count > 0 and audit.get("conclusive") is True
+             and audit.get("audited_scrapes_count", 0) > 0 and details.get("current") is not None
+             and bool(target_samples))
+    return "valid" if valid else "invalid"
+
+
+def run_one(exp, scenario, run_idx, token, results_dir=None):
+    results_dir = RESULTS if results_dir is None else results_dir
     base, ns = exp["analyzer_base_url"], exp["namespace"]
     metrics_url = f"{base}/metrics"
     labels = (scenario["indicator"], ns, scenario["pod"], scenario["container"])
@@ -87,21 +145,40 @@ def run_one(exp, scenario, run_idx, token):
         time.sleep(exp["settle_seconds"])
         before_all = notification_snapshot(metrics_url, exp["notification_metric"])
         before = collect.read_notification_counter(metrics_url, exp["notification_metric"], *labels)
-        deploy.apply_scenario(scenario["manifest"]); deployed = True
+        deploy.apply_scenario(scenario["manifest"])
+        deployed = True
         deploy.wait_pod_ready(ns, scenario["pod"])
         wait_for_series(exp, scenario)
 
-        started = time.monotonic(); detected_at = None
-        deadline = started + exp["maturation_seconds"]
+        measurement_start = datetime.now(timezone.utc)
+        detected_at = observed_at_detection = None
+        deadline = time.monotonic() + scenario.get("maturation_seconds", exp["maturation_seconds"])
         while time.monotonic() < deadline:
             now = collect.read_notification_counter(metrics_url, exp["notification_metric"], *labels)
             if now > before and detected_at is None:
                 detected_at = datetime.now(timezone.utc).isoformat()
+                observed_at_detection = collect.read_sustained_duration(metrics_url, *labels)
             time.sleep(min(exp["polling_seconds"], max(0, deadline - time.monotonic())))
+        measurement_end = datetime.now(timezone.utc)
+        after = collect.read_notification_counter(metrics_url, exp["notification_metric"], *labels)
+        if after > before and detected_at is None:
+            detected_at = datetime.now(timezone.utc).isoformat()
+            observed_at_detection = collect.read_sustained_duration(metrics_url, *labels)
+        observed = collect.read_sustained_duration(metrics_url, *labels)
+        after_all = notification_snapshot(metrics_url, exp["notification_metric"])
+        consolidated = collect.read_consolidated(base)
+        consolidation_saved_timestamps = collect.read_consolidation_saved_timestamps(started_at)
+
+        raw_series = collect_raw_series(exp, scenario, measurement_start.timestamp(), measurement_end.timestamp())
+        aligned = list(align_raw_series(raw_series))
+        target = f'{scenario["indicator"].split("_", 1)[0]}_w_raw'
+        target_samples = [(datetime.fromisoformat(row["timestamp"]).timestamp(), row[target])
+                          for row in aligned if target in row]
+        ground_truth = stats.evaluate_sustained_series(target_samples, 0.5)
+        ground_truth_label = ground_truth["label"] if target_samples else None
 
         live_item = collect.read_indicator(base, ns, scenario["pod"], scenario["container"], exp["window"])
         audit = collect.audit_cost(base)
-        consolidated = collect.read_consolidated(base)
         consolidated_item = None
         for consolidation in consolidated.get("content", []):
             for candidate in consolidation.get("items", []) or []:
@@ -112,10 +189,7 @@ def run_one(exp, scenario, run_idx, token):
                 break
         item = consolidated_item or live_item
         details = collect.read_workload_details(base, ns, scenario["pod"], scenario["container"], exp["window"])
-        after_all = notification_snapshot(metrics_url, exp["notification_metric"])
-        after = collect.read_notification_counter(metrics_url, exp["notification_metric"], *labels)
-        observed = collect.read_sustained_duration(metrics_url, *labels)
-        notified = after > before
+        notified = detected_at is not None
         expected_key = (scenario["indicator"], "workload", ns, scenario["pod"], scenario["container"])
         cross = any(value > before_all.get(key, 0) for key, value in after_all.items()
                     if key[1] == "workload" and key != expected_key)
@@ -123,34 +197,53 @@ def run_one(exp, scenario, run_idx, token):
         cpu_cost = item.get("cpu_projected_monthly_waste_usd") if item else None
         memory_cost = item.get("memory_projected_monthly_waste_usd") if item else None
         total_cost = item.get("projected_monthly_waste_usd") if item else None
-        sum_ok = item is not None and abs((cpu_cost + memory_cost) - total_cost) <= 0.0001
-        ratio_ok = ratio is not None and ((ratio > 0.5) == (scenario["label"] == "positive"))
-        cost_ok = scenario["label"] != "positive" or ((memory_cost if scenario["indicator"].startswith("mem") else cpu_cost) > 0)
+        sum_ok = (all(cost is not None for cost in (cpu_cost, memory_cost, total_cost))
+                  and abs((cpu_cost + memory_cost) - total_cost) <= 0.0001)
+        label = planned_label(scenario)
+        ratio_ok = ratio is not None and ((ratio > 0.5) == (label == "positive"))
+        target_cost = memory_cost if scenario["indicator"].startswith("mem") else cpu_cost
+        cost_ok = label != "positive" or (target_cost is not None and target_cost > 0)
         consolidations_count = consolidated.get("totalItems", 0)
-        valid = all((item is not None, audit.get("conclusive") is True, audit.get("within_10pct_tolerance") is True,
-                     audit.get("audited_scrapes_count", 0) > 0, consolidations_count > 0, sum_ok, ratio_ok, cost_ok,
-                     not cross, details.get("current") is not None))
-        status = "valid" if valid else "invalid"
+        status = operational_status(item, consolidations_count, audit, details, target_samples)
         rec = {
-            "scenario": scenario["name"], "label": scenario["label"], "indicator": scenario["indicator"],
-            "run": run_idx, "status": status, "notified": notified, "cross_notification": cross,
+            "scenario": scenario["name"], "label": label, "planned_label": label,
+            "group": scenario.get("group", "baseline"), "expected_behavior": scenario.get("expected_behavior"),
+            "indicator": scenario["indicator"], "run": run_idx, "status": status,
+            "notified": notified, "cross_notification": cross, "ground_truth_label": ground_truth_label,
+            "gt_max_sustained_seconds": ground_truth["max_sustained_seconds"] if target_samples else None,
+            "ratio_matches_plan": ratio_ok, "cost_positive_check": cost_ok, "sum_ok": sum_ok,
             "indicator_value": ratio, "cpu_cost_usd": cpu_cost, "memory_cost_usd": memory_cost,
             "total_cost_usd": total_cost, "detected_at": detected_at,
-            "detection_latency_seconds": max(0, observed - exp["sustained_duration_seconds"]) if notified else None,
+            "measurement_start_utc": measurement_start.isoformat(),
+            "measurement_end_utc": measurement_end.isoformat(),
+            "observed_sustained_at_detection": observed_at_detection, "observed_sustained_final": observed,
+            "detection_latency_seconds": (
+                max(0.0, observed_at_detection - exp["sustained_duration_seconds"]) if notified else None
+            ),
             "scrapes_count": audit.get("scrapes_count"), "consolidations_count": consolidations_count,
             "audited_scrapes_count": audit.get("audited_scrapes_count"),
             "skipped_scrapes_count": audit.get("skipped_scrapes_count"),
             "audit_reported_usd": audit.get("reported_projected_monthly_waste_usd"),
             "audit_recalculated_usd": audit.get("recalculated_projected_monthly_waste_usd"),
-            "error_percent": audit.get("error_percent"), "within_tolerance": audit.get("within_10pct_tolerance"),
+            "error_percent": audit.get("error_percent"), "within_tolerance": audit.get("within_10pct_tolerance") is True,
             "started_at": started_at, "timestamp": datetime.now(timezone.utc).isoformat(), "error": "",
         }
-        rec["classification"] = stats.classify_run(scenario["label"], notified, status)
+        rec["classification"] = stats.classify_run(ground_truth_label, notified, status)
         evidence = {"record": rec, "indicator_item": live_item, "classification_item": item, "audit": audit, "consolidated": consolidated,
+                    "consolidation_saved_timestamps": consolidation_saved_timestamps,
                     "workload_details": details, "notifications_before": {"|".join(k): v for k, v in before_all.items()},
-                    "notifications_after": {"|".join(k): v for k, v in after_all.items()}}
-        EVIDENCE.mkdir(parents=True, exist_ok=True)
-        (EVIDENCE / f"{scenario['name']}-{run_idx:02d}.json").write_text(json.dumps(evidence, indent=2, ensure_ascii=False) + "\n")
+                    "notifications_after": {"|".join(k): v for k, v in after_all.items()},
+                    "raw_prometheus_series": raw_series}
+        stem = f"{scenario['name']}-{run_idx:02d}"
+        evidence_dir = results_dir / "evidence"
+        timeseries_dir = results_dir / "timeseries"
+        evidence_dir.mkdir(parents=True, exist_ok=True)
+        timeseries_dir.mkdir(parents=True, exist_ok=True)
+        with (timeseries_dir / f"{stem}.csv").open("w", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=TIMESERIES_FIELDS)
+            writer.writeheader()
+            writer.writerows(aligned)
+        (evidence_dir / f"{stem}.json").write_text(json.dumps(evidence, indent=2) + "\n")
         return rec
     finally:
         if deployed:
@@ -167,66 +260,96 @@ def version(command):
         return f"unavailable: {exc}"
 
 
-def load_runs():
-    path = RESULTS / "per_run.csv"
+def load_runs(results_dir=None):
+    path = (RESULTS if results_dir is None else results_dir) / "per_run.csv"
     if not path.exists():
         return []
     with path.open(newline="") as handle:
         return list(csv.DictReader(handle))
 
 
-def write_outputs(cfg, runs, started_at, finished_at):
-    RESULTS.mkdir(exist_ok=True)
-    tmp = RESULTS / "per_run.csv.tmp"
+def write_outputs(cfg, runs, started_at, finished_at, results_dir):
+    results_dir.mkdir(parents=True, exist_ok=True)
+    tmp = results_dir / "per_run.csv.tmp"
     with tmp.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=PER_RUN_FIELDS, extrasaction="ignore"); writer.writeheader(); writer.writerows(runs)
-    tmp.replace(RESULTS / "per_run.csv")
-    summary = [stats.aggregate_scenario(sc["name"], sc["label"], [r for r in runs if r["scenario"] == sc["name"]]) for sc in cfg["scenarios"]]
-    with (RESULTS / "summary.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=SUMMARY_FIELDS); writer.writeheader(); writer.writerows(summary)
+        writer = csv.DictWriter(handle, fieldnames=PER_RUN_FIELDS, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(runs)
+    tmp.replace(results_dir / "per_run.csv")
+    summary = [stats.aggregate_scenario(sc["name"], planned_label(sc), [r for r in runs if r["scenario"] == sc["name"]]) for sc in cfg["scenarios"]]
+    with (results_dir / "summary.csv").open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=SUMMARY_FIELDS)
+        writer.writeheader()
+        writer.writerows(summary)
     metadata = {"commit": version(["git", "-C", str(ROOT.parent.parent / "go-analyze"), "rev-parse", "HEAD"]),
                 "dirty": bool(version(["git", "-C", str(ROOT.parent.parent / "go-analyze"), "status", "--porcelain"])),
                 "configuration": cfg, "started_at": started_at, "finished_at": finished_at,
                 "versions": {"python": platform.python_version(), "go": version(["go", "version"]),
                              "kubectl": version([*os.environ.get("KUBECTL", "kubectl").split(), "version", "--client"]),
                              "cluster": version([*os.environ.get("KUBECTL", "kubectl").split(), "version"])}}
-    (RESULTS / "metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n")
+    (results_dir / "metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n")
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config"); parser.add_argument("--reps", type=int)
-    parser.add_argument("--dry-run", action="store_true"); parser.add_argument("--no-resume", action="store_true")
-    args = parser.parse_args(argv); cfg = config.load_config(args.config); validate(cfg)
-    exp = cfg["experiment"]; reps = args.reps or exp["repetitions"]
-    schedule = randomized_schedule(cfg["scenarios"], reps, exp["seed"])
+    parser.add_argument("--config")
+    parser.add_argument("--reps", type=int)
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--no-resume", action="store_true")
+    parser.add_argument("--results-dir", type=Path, default=RESULTS)
+    parser.add_argument("--scenarios")
+    args = parser.parse_args(argv)
+    cfg = config.load_config(args.config)
+    scenarios = cfg["scenarios"]
+    if args.scenarios is not None:
+        selected = {name.strip() for name in args.scenarios.split(",") if name.strip()}
+        unknown = selected - {scenario["name"] for scenario in scenarios}
+        if unknown:
+            parser.error(f"unknown scenarios: {', '.join(sorted(unknown))}")
+        scenarios = [scenario for scenario in scenarios if scenario["name"] in selected]
+    if args.reps is not None:
+        scenarios = [dict(scenario, repetitions=args.reps) for scenario in scenarios]
+    validate(dict(cfg, scenarios=scenarios))
+    exp = cfg["experiment"]
+    schedule = randomized_schedule(scenarios, exp["repetitions"], exp["seed"])
     if args.dry_run:
         log(f"DRY RUN seed={exp['seed']} rounds={len(schedule)}")
-        for scenario, run_idx in schedule: log(f"{run_idx}: {scenario['name']} ({scenario['label']})")
+        for scenario, run_idx in schedule:
+            maturation = scenario.get("maturation_seconds", exp["maturation_seconds"])
+            log(f"{run_idx}: {scenario['name']} ({planned_label(scenario)}), maturation={maturation}s")
         return 0
+    existing_runs = load_runs(args.results_dir)
+    if any("measurement_start_utc" not in record for record in existing_runs):
+        parser.error("the results directory contains legacy runs; choose a separate --results-dir")
     token = os.environ.get(exp["reset_token_env"], "")
-    if not token: raise RuntimeError(f"missing reset token env {exp['reset_token_env']}")
+    if not token:
+        raise RuntimeError(f"missing reset token env {exp['reset_token_env']}")
     deploy.ensure_namespace(exp["namespace"])
-    runs = [] if args.no_resume else load_runs()
+    runs = [] if args.no_resume else existing_runs
     completed = {(r["scenario"], int(r["run"])) for r in runs if r.get("status") in ("valid", "invalid")}
     started = datetime.now(timezone.utc).isoformat()
     for scenario, idx in schedule:
         if (scenario["name"], idx) in completed:
-            log(f"SKIP completed {scenario['name']} run={idx}"); continue
+            log(f"SKIP completed {scenario['name']} run={idx}")
+            continue
         log(f"START {scenario['name']} run={idx}")
         try:
-            rec = run_one(exp, scenario, idx, token)
+            rec = run_one(exp, scenario, idx, token, args.results_dir)
         except (KeyboardInterrupt, SystemExit):
-            write_outputs(cfg, runs, started, datetime.now(timezone.utc).isoformat()); raise
+            write_outputs(cfg, runs, started, datetime.now(timezone.utc).isoformat(), args.results_dir)
+            raise
         except Exception as exc:
             rec = {key: None for key in PER_RUN_FIELDS}
-            rec.update(scenario=scenario["name"], label=scenario["label"], indicator=scenario["indicator"],
+            rec.update(scenario=scenario["name"], label=planned_label(scenario), planned_label=planned_label(scenario),
+                       group=scenario.get("group", "baseline"), expected_behavior=scenario.get("expected_behavior"),
+                       indicator=scenario["indicator"],
                        run=idx, status="error", classification="error", notified=False,
                        started_at=datetime.now(timezone.utc).isoformat(), timestamp=datetime.now(timezone.utc).isoformat(), error=str(exc))
         runs = [r for r in runs if not (r["scenario"] == scenario["name"] and int(r["run"]) == idx)] + [rec]
-        write_outputs(cfg, runs, started, datetime.now(timezone.utc).isoformat())
+        write_outputs(cfg, runs, started, datetime.now(timezone.utc).isoformat(), args.results_dir)
         log(f"END {scenario['name']} run={idx} status={rec['status']} class={rec['classification']}")
-    write_outputs(cfg, runs, started, datetime.now(timezone.utc).isoformat()); return 0
+    write_outputs(cfg, runs, started, datetime.now(timezone.utc).isoformat(), args.results_dir)
+    return 0
 
 
 if __name__ == "__main__":
