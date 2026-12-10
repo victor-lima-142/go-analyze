@@ -2,6 +2,8 @@
 
 Esta pasta contém os ADRs do projeto go-analyze, exigidos pela metodologia Design Science Research adotada no TCC. Cada arquivo registra uma decisão arquitetural relevante, sua motivação, alternativas e consequências.
 
+Use este índice para rastrear a justificativa das decisões. Para o comportamento implementado e os valores padrão atuais, consulte a [configuração](../pkg/config/README.md) e o [mapa da aplicação](../internal/README.md). Os intervalos da avaliação Kubernetes estão nas [configurações do harness FinOps](../tests/finops-eval/README.md).
+
 ## Índice
 
 - [0001 — Modelo de Custo de Referência (AWS Fargate)](0001-modelo-custo-fargate.md)

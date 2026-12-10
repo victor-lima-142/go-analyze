@@ -1,64 +1,67 @@
-# finops-eval
+# Avaliação FinOps no Kubernetes
 
-Harness reproduzível para quatro cenários Kubernetes: desperdício de memória, memória bem dimensionada, desperdício de CPU e CPU próxima do request. A ordem das rodadas é embaralhada pela seed registrada em `experiment.yaml`.
+O harness mede a detecção de desperdício de CPU e memória em um cluster isolado. Os relatórios e resultados medidos estão descritos no [resumo da campanha](../SUMMARY.md).
 
-Antes da campanha, configure o serviço combinado com `EXPERIMENT_RESET_ENABLED=true`, defina um `EXPERIMENT_RESET_TOKEN` forte no serviço e exporte o mesmo valor no ambiente do harness. A maturação deve ser estritamente maior que janela + duração sustentada + margem; o dry-run valida essa condição sem tocar no cluster.
+## Configurações
+
+| Arquivo | Cenários |
+| --- | --- |
+| [`experiment.yaml`](experiment.yaml) | Quatro cenários de referência com CPU ou memória bem dimensionada ou ociosa. |
+| [`experiment_expanded.yaml`](experiment_expanded.yaml) | 75 rodadas planejadas entre os quatro cenários de referência, cinco de fronteira e três dinâmicos. |
+
+Cada configuração registra a seed da ordem de execução. Use `--reps` para sobrescrever o número de repetições e `--scenarios` para filtrar por nome. O dry run valida a configuração e imprime a programação sem acessar o cluster. A maturação de cada cenário precisa superar a soma da janela, da duração sustentada e da margem.
+
+A partir desta pasta, com as dependências de [`requirements.txt`](requirements.txt) instaladas:
 
 ```bash
 python -m unittest discover -s tests
-python -m harness.run --dry-run
-python -m harness.run --reps 2
-python -m harness.run
+python -m harness.run --config experiment_expanded.yaml --dry-run
+python -m harness.run --config experiment_expanded.yaml --dry-run --reps 1 --scenarios cpu_boundary_49,cpu_boundary_51
 ```
 
-Durante a maturação, o harness faz polling de notificações usando todos os labels do workload (`indicator`, `scope=workload`, `namespace`, `pod`, `container`), ignorando séries globais e outros pods. Rodadas sem item ou auditoria conclusiva são `invalid`; exceções são `error`. Somente rodadas `valid` entram nos denominadores.
+## Rodar no Minikube
 
-Saídas:
+O fluxo usa Python, Docker, Minikube e Helm. O [setup](bin/setup.sh) configura o perfil `mba-finops` com PostgreSQL, Prometheus e o binário combinado do go-analyze. O [chart de monitoramento](k8s/monitoring-values.yaml) usa as métricas de recursos do kubelet para coletar CPU e memória por container no driver Docker.
 
-- `results/per_run.csv`: custo CPU/memória/total, valor do indicador, latência, classificação, status e erro;
-- `results/summary.csv`: TP/FN/FP/TN, contagens válidas/inválidas/erro, taxas e intervalo Wilson de 95%;
-- `results/metadata.json`: commit, configuração efetiva, timestamps, versões e imagens.
-
-A latência é `duração_sustentada_observada - duração_sustentada_configurada`. A auditoria mede consistência interna do cálculo e não representa confronto com faturamento real.
-
-## Expanded campaign and offline replay
-
-The expanded configuration schedules 75 runs across the baseline, boundary, and
-dynamic scenarios. Inspect the full schedule with
-`python -m harness.run --config experiment_expanded.yaml --dry-run`. Add
-`--scenarios cpu_boundary_49,cpu_boundary_51` to inspect a subset. Use a separate
-`--results-dir` for the expanded campaign so the legacy evidence remains
-available for offline comparison.
-
-Run the expanded campaign from this directory with the local Minikube profile.
-The kubelet resource metrics endpoint provides the container-level CPU and
-memory series on the Docker driver.
+Escolha uma pasta de saída dedicada, separada dos resultados existentes. A rota de reset é habilitada no perfil de teste. [`run-with-cluster-token.sh`](bin/run-with-cluster-token.sh) carrega o token do cluster e usa o contexto do Minikube.
 
 ```bash
 python -m pip install -r requirements.txt
 bin/setup.sh
-export FINOPS_RESULTS_DIR="$PWD/results_expanded"
+
+export FINOPS_RESULTS_DIR="$PWD/results_expanded_local"
 bin/port-forwards.sh
+
 bin/run-with-cluster-token.sh python -m harness.preflight --config experiment_expanded.yaml --output "$FINOPS_RESULTS_DIR/preflight.json"
 bin/run-with-cluster-token.sh python -m harness.contracts --config experiment_expanded.yaml --output "$FINOPS_RESULTS_DIR/contracts.json"
 bin/run-with-cluster-token.sh python -m harness.run --config experiment_expanded.yaml --results-dir "$FINOPS_RESULTS_DIR"
 python analyze.py --results-dir "$FINOPS_RESULTS_DIR" --output-dir "$FINOPS_RESULTS_DIR/analysis"
+
 bin/stop-port-forwards.sh
 ```
 
-Set `FINOPS_ANALYZER_PORT` before starting the forwards if another service uses
-8081. The runner resumes from completed rows in the selected results directory.
-See [the campaign summary](../SUMMARY.md) for the measured results. Its
-artifact paths refer to the generated output directories.
+Os forwards usam 8081 para o analisador, 9090 para o Prometheus e 55432 para o PostgreSQL. Defina `FINOPS_ANALYZER_PORT` antes dos forwards se a 8081 estiver ocupada. O runner retoma a campanha a partir dos pares cenário/rodada registrados como `valid` ou `invalid` na pasta escolhida.
 
-The pinned `alexeiled/stress-ng` image exposes `/stress-ng` and has no
-`/bin/sh`. The dynamic manifests use a pinned BusyBox init container to copy
-the shell executable into a shared volume. The workload container then uses
-`/tools/busybox sh -ec` to run the phases with `/stress-ng`.
+Os três manifests dinâmicos usam um init container BusyBox para copiar o shell para um volume compartilhado. A imagem fixada de `stress-ng` expõe `/stress-ng`. Os workloads alternam as fases com `/tools/busybox sh -ec`.
 
-Replay the saved baseline with
-`python analyze.py --results-dir results --output-dir results/baseline_analysis`.
-The baseline sensitivity table uses planned labels because the legacy evidence
-has no raw Prometheus series. For expanded runs the reference label comes from
-aligned Prometheus samples. The five-minute CPU rate can smooth short load
-changes, so the observed reference label can differ from the planned label.
+## Interpretar as saídas
+
+| Arquivo ou pasta | Dados |
+| --- | --- |
+| `per_run.csv` | Custo por recurso e total, valor do indicador, notificação, referência observada, classificação e status. |
+| `summary.csv` | Contagens de rodadas válidas, inválidas e com erro, matriz de confusão, taxas e intervalos de Wilson. |
+| `metadata.json` | Configuração efetiva, horários e versões registradas para a execução. |
+| `evidence/` e `timeseries/` | Evidência por rodada e amostras temporais do Prometheus. |
+| `analysis/` | Concordância do replay, tabelas descritivas, sensibilidade ao limiar e figuras. |
+
+O harness mede entre a disponibilização das séries do workload e o fim da maturação. Durante essa janela, identifica a notificação pelos labels `indicator`, `scope`, `namespace`, `pod` e `container`. Rodadas sem evidência suficiente recebem `invalid` e exceções recebem `error`. As métricas de classificação usam rodadas válidas.
+
+A latência adicional é a duração sustentada observada no disparo menos a duração exigida, com mínimo de zero. A auditoria testa a coerência interna do cálculo de custo. A referência expandida vem das amostras alinhadas do Prometheus. A janela de cinco minutos usada no ensaio pode suavizar picos de CPU e alterar a referência observada em relação ao rótulo planejado.
+
+## Replay offline
+
+O replay usa as consolidações salvas e os timestamps de precisão subsegundo dos logs, quando disponíveis. Nas rodadas legadas sem séries brutas, a análise de sensibilidade usa os rótulos planejados como referência.
+
+```bash
+python analyze.py --results-dir results --output-dir /tmp/finops-baseline-analysis
+```
