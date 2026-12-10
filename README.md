@@ -1,33 +1,59 @@
 # go-analyze
 
-Serviço de análise FinOps para desperdício de CPU e memória em workloads Kubernetes. Coleta requests, usage e limits do Prometheus, persiste snapshots/consolidações e projeta custos mensais separados por recurso.
+Serviço FinOps que estima o desperdício de CPU e memória em workloads Kubernetes. O serviço consulta o Prometheus, grava snapshots e consolidações no PostgreSQL e expõe os indicadores por HTTP.
 
-## Indicadores e custos
+## Executar localmente
 
-- `cpu_waste_ratio` e `mem_waste_ratio` são limitados a `[0,1]`.
-- `cpu_projected_monthly_waste_usd` e `memory_projected_monthly_waste_usd` detalham o custo.
-- `projected_monthly_waste_usd` permanece compatível e equivale à soma dos dois custos positivos por workload.
-- Limits servem à redistribuição de métricas sem label de container; não geram indicador de risco.
+Use Go 1.26.2 ou uma versão compatível com [`go.mod`](go.mod), GNU Make, Docker e um Prometheus acessível com métricas de kube-state-metrics e kubelet. O Makefile provisiona o PostgreSQL local.
 
-## Execução
+1. Execute `make setup` na raiz para criar `.env` a partir de [`.env.example`](.env.example).
+2. Ajuste `PROMETHEUS_ENDPOINT` se o Prometheus não estiver em `http://localhost:9090`.
+3. Execute `make run-local` para iniciar o modo combinado.
 
-Copie `.env.example`, configure PostgreSQL e Prometheus e execute `go run ./cmd`. A especificação OpenAPI gerada fica em `docs/swagger.json` e a interface em `/swagger/`.
+Com o processo em execução, use o endereço configurado em `SERVER_ADDRESS` (porta 8080 por padrão).
 
-O reset `POST /api/v1/experiment/reset` existe somente no binário combinado, fica desabilitado por padrão e exige simultaneamente `EXPERIMENT_RESET_ENABLED=true` e `Authorization: Bearer <EXPERIMENT_RESET_TOKEN>`.
+```bash
+curl -fsS http://localhost:8080/healthz
+curl -fsS 'http://localhost:8080/api/v1/indicators?window=5m'
+```
 
-## Notificações
+Use [`cmd/`](cmd/README.md) para consultar os modos combinado, coletor e servidor, e [`pkg/config/`](pkg/config/README.md) para conferir variáveis e valores padrão.
 
-As séries `go_analyze_notifications_total`, `go_analyze_notification_last_timestamp_seconds` e `go_analyze_notification_sustained_duration_seconds` usam os labels `indicator`, `scope`, `namespace`, `pod` e `container`. `scope` é `global` ou `workload`. A latência de sinalização é a duração sustentada observada menos a duração configurada. Um intervalo sem observações maior que duas vezes o intervalo de consolidação reinicia a condição; reiniciar o processo também reinicia o tracker em memória.
+## API e indicadores
 
-## Validação
+| Rota | Dados |
+| --- | --- |
+| `GET /api/v1/indicators` | Indicadores calculados sob demanda a partir do Prometheus. |
+| `GET /api/v1/consolidated` | Consolidações persistidas, com itens por workload quando solicitados. |
+| `GET /api/v1/workloads/details` | Valor atual e histórico de um workload. |
+| `GET /api/v1/audit` | Auditoria de consistência interna do custo projetado. |
+| `GET /healthz` e `GET /metrics` | Estado das dependências e métricas do próprio serviço. |
+| `/swagger/` | Interface interativa da API. |
+
+Os indicadores `cpu_waste_ratio` e `mem_waste_ratio` comparam o uso com o request. O custo mensal estimado soma as parcelas de CPU e memória. Limits participam da redistribuição de amostras sem label de container. A auditoria usa `audit_type=internal_consistency` para comparar o cálculo com os snapshots gravados. Consulte [os cálculos](internal/metrics/README.md), [as rotas](internal/handlers/README.md) e [a especificação OpenAPI](docs/README.md).
+
+O modo combinado também oferece `POST /api/v1/experiment/reset` para o harness. A rota começa desabilitada e exige `EXPERIMENT_RESET_ENABLED=true` e um bearer token igual a `EXPERIMENT_RESET_TOKEN`. Ela limpa os dados de coleta e consolidação e reinicia o estado do detector em memória.
+
+As notificações usam medições consolidadas para acompanhar períodos contínuos acima do limiar. Os labels `indicator`, `scope`, `namespace`, `pod` e `container` identificam cada série. Consulte [as regras de detecção](internal/notifications/README.md) e [as métricas exportadas](internal/telemetry/README.md).
+
+## Validar
+
+A partir da raiz do repositório:
 
 ```bash
 go test ./...
 go test -race ./...
 go vet ./...
-cd ../tests/finops-eval
-python -m unittest discover -s tests
-python -m harness.run --dry-run
 ```
 
-O harness intercala quatro cenários (CPU/memória, positivo/negativo) com seed registrada e exclui rodadas inválidas dos denominadores. A auditoria declara `audit_type=internal_consistency`; ela testa coerência interna do modelo, não valida uma fatura real.
+O [teste de integração com PostgreSQL](pkg/database/migrations/README.md) usa `TEST_DATABASE_URL`. Para executar a avaliação Kubernetes ou reproduzir a análise offline, consulte [o harness FinOps](tests/finops-eval/README.md) e [o resumo da campanha](tests/SUMMARY.md).
+
+## Organização
+
+| Caminho | Responsabilidade |
+| --- | --- |
+| [`cmd/`](cmd/README.md) | Entrypoints, composição de dependências e ciclo de vida. |
+| [`internal/`](internal/README.md) | Coleta, cálculo, consolidação, notificações e API. |
+| [`pkg/`](pkg/README.md) | Configuração, persistência e modelos. |
+| [`docs/`](docs/README.md) | Especificação OpenAPI gerada a partir do código. |
+| [`adr/`](adr/README.md) | Registro das decisões de arquitetura do projeto. |
